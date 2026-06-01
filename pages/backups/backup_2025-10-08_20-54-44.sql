@@ -1,0 +1,1743 @@
+-- Database Backup
+-- Generated: 2025-10-08 20:54:44
+-- Database: dbspot777coffee
+-- PHP Version: 8.2.12
+-- MySQL Version: 10.4.32-MariaDB
+
+SET FOREIGN_KEY_CHECKS=0;
+
+--
+-- Table structure for table `backup_history`
+--
+DROP TABLE IF EXISTS `backup_history`;
+CREATE TABLE `backup_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `backup_name` varchar(255) NOT NULL,
+  `file_path` varchar(500) NOT NULL,
+  `file_size` varchar(50) NOT NULL,
+  `backup_type` enum('manual','auto','export') NOT NULL,
+  `status` enum('success','failed','warning') NOT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `created_by` (`created_by`),
+  CONSTRAINT `backup_history_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `employee` (`employee_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Table structure for table `category`
+--
+DROP TABLE IF EXISTS `category`;
+CREATE TABLE `category` (
+  `category_id` int(5) NOT NULL AUTO_INCREMENT,
+  `category` varchar(127) NOT NULL,
+  `status` int(1) NOT NULL,
+  PRIMARY KEY (`category_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `category`
+--
+INSERT INTO `category` VALUES
+('1','Cold Drinks','0'),
+('2','Hot Drinks','0'),
+('3','Desserts','0'),
+('4','Fastfood Menu','0'),
+('5','Pasta Menu','0'),
+('6','Food Menu','0');
+
+--
+-- Table structure for table `discount`
+--
+DROP TABLE IF EXISTS `discount`;
+CREATE TABLE `discount` (
+  `discount_id` int(20) NOT NULL AUTO_INCREMENT,
+  `disc_name` varchar(128) NOT NULL,
+  `discount` int(5) NOT NULL DEFAULT 0,
+  `status` int(1) NOT NULL DEFAULT 1,
+  `isActive` int(1) NOT NULL DEFAULT 1,
+  `isDeleted` int(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`discount_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `discount`
+--
+INSERT INTO `discount` VALUES
+('2','Senior Citizen','10','1','1','0');
+
+--
+-- Table structure for table `employee`
+--
+DROP TABLE IF EXISTS `employee`;
+CREATE TABLE `employee` (
+  `employee_id` int(10) NOT NULL AUTO_INCREMENT,
+  `image_path` text DEFAULT NULL,
+  `fname` varchar(127) NOT NULL,
+  `lname` varchar(127) NOT NULL,
+  `phone_number` int(100) NOT NULL,
+  `user_name` varchar(127) NOT NULL,
+  `pass_word` varchar(127) NOT NULL,
+  `roleID` int(3) NOT NULL,
+  `isActive` int(3) NOT NULL DEFAULT 1,
+  `isDeleted` int(3) DEFAULT 0,
+  `status` int(1) DEFAULT NULL,
+  PRIMARY KEY (`employee_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=72 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employee`
+--
+INSERT INTO `employee` VALUES
+('53',NULL,'   Nathaniel','Skye','0','','','1','0','1','1'),
+('54','67f6954243472.jpg','Nathaniel','Custodio','0','admin','7c4a8d09ca3762af61e59520943dc26494f8941b','1','1','0','1'),
+('55','67f6957a9d3e2.jpg','Jodhea','Falcontinin','0','','','2','1','0','1'),
+('56',NULL,'Nathaniel','Cadayona','0','','','2','0','1','1'),
+('57','uploads/employees/67ed493a41023.jpg','Jaydae','Jk','0','','','2','0','1','1'),
+('58','uploads/employees/67ed4a7d2163e.png','Mang','Juan','0','','','2','0','1','1'),
+('59','uploads/employees/67ed74f2ecf80.png','Reyna','Porras','0','','','2','0','1','1'),
+('60','pages/uploads/employees/67ed7a84ec889.png','111','Cadayona','0','','','2','0','1','1'),
+('61','/systemParaSaThesis/pages/uploads/employees/67ed7bdab1591.png','Nataniel','Falcontinin','0','','','2','0','1','1'),
+('62','/systemParaSaThesis/pages/uploads/employees/67ed7e7d1ce8e.jpeg','Nataniel','Cadayona','0','','','2','0','1','1'),
+('63','/systemParaSaThesis/pages/uploads/employees/67ed83d4a627f.jpg','Reyna','Skye','0','','','2','0','1','1'),
+('64','67ef7cd1cc78a.png','Nathaniel','Falcontinin','0','cashier','a5b42198e3fb950b5ab0d0067cbe077a41da1245','2','1','0','1'),
+('65','67f69e9f2014c.jpg','Emma','Myers','0','','','2','1','0','1'),
+('66','68167a5dd9cb3.jpg','Natalie','Damo','0','Natalie123','d033e22ae348aeb5660fc2140aec35850c4da997','2','1','0','1'),
+('67',NULL,'Nathaniel','123','21312321','admin213','40bd001563085fc35165329ea1ff5c5ecbdbbeef','2','0','1','1'),
+('68',NULL,'321321321','Dwadwadwa','421312','dwadwa31','40bd001563085fc35165329ea1ff5c5ecbdbbeef','2','0','1','1'),
+('69',NULL,'Dwadaw','21321','321312','wdwad','40bd001563085fc35165329ea1ff5c5ecbdbbeef','2','0','1','1'),
+('70',NULL,'Nathaniel','Custodio','0','123','40bd001563085fc35165329ea1ff5c5ecbdbbeef','1','1','0','1'),
+('71',NULL,'312','Dwa','94293223','admin123','40bd001563085fc35165329ea1ff5c5ecbdbbeef','2','0','1','0');
+
+--
+-- Table structure for table `gender`
+--
+DROP TABLE IF EXISTS `gender`;
+CREATE TABLE `gender` (
+  `gender_id` int(5) NOT NULL AUTO_INCREMENT,
+  `gender` varchar(127) NOT NULL,
+  PRIMARY KEY (`gender_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `gender`
+--
+INSERT INTO `gender` VALUES
+('1','Male'),
+('2','Female');
+
+--
+-- Table structure for table `ingredient_logs`
+--
+DROP TABLE IF EXISTS `ingredient_logs`;
+CREATE TABLE `ingredient_logs` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ingredient_id` int(11) NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `action` enum('add','subtract','set') NOT NULL,
+  `quantity` decimal(10,2) NOT NULL,
+  `old_stock` decimal(10,2) NOT NULL,
+  `new_stock` decimal(10,2) NOT NULL,
+  `log_date` timestamp NOT NULL DEFAULT current_timestamp(),
+  `reason` text DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ingredient_id` (`ingredient_id`),
+  KEY `employee_id` (`employee_id`),
+  CONSTRAINT `ingredient_logs_ibfk_1` FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients` (`id`),
+  CONSTRAINT `ingredient_logs_ibfk_2` FOREIGN KEY (`employee_id`) REFERENCES `employee` (`employee_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `ingredient_logs`
+--
+INSERT INTO `ingredient_logs` VALUES
+('1','2','70','add','1.00','51.00','52.00','2025-10-03 04:24:58',NULL),
+('2','2','70','add','1.00','0.00','0.00','2025-10-03 06:58:58','Received from Purchase Order PO-0008'),
+('3','2','70','add','2.00','0.00','0.00','2025-10-03 07:00:32','Received from Purchase Order PO-0005'),
+('4','2','70','add','1.00','0.00','0.00','2025-10-06 03:54:20','Received from Purchase Order PO-0005');
+
+--
+-- Table structure for table `ingredient_units`
+--
+DROP TABLE IF EXISTS `ingredient_units`;
+CREATE TABLE `ingredient_units` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `unit_name` varchar(50) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_unit` (`unit_name`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `ingredient_units`
+--
+INSERT INTO `ingredient_units` VALUES
+('1','pcs','2025-09-15 11:42:16'),
+('2','g','2025-09-15 11:56:05'),
+('3','ml','2025-09-15 11:56:17'),
+('6','oz','2025-09-30 21:15:21'),
+('7','kg','2025-09-30 21:24:55'),
+('8','tsp','2025-09-30 21:25:09'),
+('9','cup','2025-09-30 21:25:28'),
+('10','L','2025-09-30 21:25:41');
+
+--
+-- Table structure for table `ingredients`
+--
+DROP TABLE IF EXISTS `ingredients`;
+CREATE TABLE `ingredients` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `unit` varchar(50) NOT NULL,
+  `current_stock` int(128) DEFAULT 0,
+  `description` text DEFAULT NULL,
+  `cost` decimal(10,2) DEFAULT 0.00,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `ingredients`
+--
+INSERT INTO `ingredients` VALUES
+('1','Milk ','pcs','23','','130.00','2025-07-14 13:59:22'),
+('2','Syrups ','pcs','55','','150.00','2025-07-14 14:03:09'),
+('3','Cup','pcs','50','','90.00','2025-09-08 13:38:13'),
+('4','Coffee Bean','g','50','','8.00','2025-09-08 13:38:50'),
+('5','Whipped Cream','pcs','30','','200.00','2025-09-12 02:14:28'),
+('6','Cup (large)','pcs','10','','130.00','2025-09-15 13:48:10');
+
+--
+-- Table structure for table `inventory_logs`
+--
+DROP TABLE IF EXISTS `inventory_logs`;
+CREATE TABLE `inventory_logs` (
+  `log_id` int(11) NOT NULL AUTO_INCREMENT,
+  `product_id` int(11) NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `action_type` enum('add','deduct','adjust','initial','expired') NOT NULL,
+  `quantity_change` int(11) NOT NULL,
+  `previous_quantity` int(11) NOT NULL,
+  `new_quantity` int(11) NOT NULL,
+  `reason` text DEFAULT NULL,
+  `log_date` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`log_id`),
+  KEY `product_id` (`product_id`),
+  KEY `employee_id` (`employee_id`),
+  CONSTRAINT `inventory_logs_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`),
+  CONSTRAINT `inventory_logs_ibfk_2` FOREIGN KEY (`employee_id`) REFERENCES `employee` (`employee_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inventory_logs`
+--
+INSERT INTO `inventory_logs` VALUES
+('1','27','66','add','10','20','30','','2025-09-12 09:22:58'),
+('2','52','66','add','20','56','76','','2025-09-12 09:29:09'),
+('3','16','66','add','10','0','10','','2025-09-12 09:40:08'),
+('4','49','66','add','10','0','10','','2025-09-12 09:43:11'),
+('5','17','66','add','20','0','20','','2025-09-12 09:43:37');
+
+--
+-- Table structure for table `mem_renew`
+--
+DROP TABLE IF EXISTS `mem_renew`;
+CREATE TABLE `mem_renew` (
+  `id` int(1) NOT NULL AUTO_INCREMENT,
+  `price` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `mem_renew`
+--
+INSERT INTO `mem_renew` VALUES
+('1','300.00');
+
+--
+-- Table structure for table `memberdiscount`
+--
+DROP TABLE IF EXISTS `memberdiscount`;
+CREATE TABLE `memberdiscount` (
+  `discount_id` int(1) NOT NULL AUTO_INCREMENT,
+  `discount` int(10) NOT NULL,
+  PRIMARY KEY (`discount_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `memberdiscount`
+--
+INSERT INTO `memberdiscount` VALUES
+('1','7');
+
+--
+-- Table structure for table `memberprice`
+--
+DROP TABLE IF EXISTS `memberprice`;
+CREATE TABLE `memberprice` (
+  `price_id` int(11) NOT NULL AUTO_INCREMENT,
+  `price` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`price_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `memberprice`
+--
+INSERT INTO `memberprice` VALUES
+('1','500.00');
+
+--
+-- Table structure for table `membership`
+--
+DROP TABLE IF EXISTS `membership`;
+CREATE TABLE `membership` (
+  `members_id` int(5) NOT NULL AUTO_INCREMENT,
+  `fname` varchar(127) NOT NULL,
+  `lname` varchar(127) NOT NULL,
+  `email` varchar(127) NOT NULL,
+  `gender_id` int(1) NOT NULL,
+  `birthdate` date NOT NULL,
+  `rfid_code` text NOT NULL,
+  `createdIn` date NOT NULL,
+  `validityFrom` date NOT NULL,
+  `validityPeriod` date NOT NULL,
+  `balance` int(10) NOT NULL DEFAULT 0,
+  `isActive` int(3) NOT NULL DEFAULT 1,
+  `isDeleted` int(3) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`members_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `membership`
+--
+INSERT INTO `membership` VALUES
+('1','Lady Joy','Porras','lj@gmail.com','2','2025-04-03','0398859347','2025-04-20','0000-00-00','2026-04-30','5323','1','0'),
+('2','Nathaniel','Custodio','nathaniel@gmail.com','1','2025-04-16','12312314541331','2025-04-20','0000-00-00','2026-04-20','1000','0','1'),
+('3','Jodhea','Falcontinin','Jeyde@gmail.com','2','2025-04-20','1231231454133132','2025-04-25','0000-00-00','2025-04-25','0','1','0'),
+('4','Lj','Skye','porras@gmail.com','2','2025-05-02','0398859347','2025-05-08','0000-00-00','2025-05-30','0','0','1'),
+('5','Nathaniel','Custodio','custodio@gmail.com','1','2025-04-16','0617999507','2025-05-02','2025-05-09','2026-05-09','339','1','0'),
+('6','Dwadwa','Dwadwad','dawdwad@gmail.com','2','2313-03-13','dadadwadwad','2025-05-06','0000-00-00','2025-05-07','0','0','1'),
+('7','Asdeqeq','Ggfrfesf','grsfgees@gmai.com','1','8299-03-07','dwadaw3123','2025-05-02','0000-00-00','2025-05-22','0','0','1'),
+('8','Nathaniel','Custodio','custodio.nathaniel.cadayona@gmail.com','1','2003-08-03','44342323','2025-05-02','0000-00-00','2025-05-29','0','1','0'),
+('9','LadyJoydwadwadwad','Dwadwa','nathanieldodong123@gmail.com','2','2025-05-03','dwadawdwad331312','2025-05-19','0000-00-00','2025-05-19','0','0','1'),
+('10','Nathaniel','Custodio','dwadawdaw@gmail.com','1','2025-05-07','23131','2025-05-29','0000-00-00','2025-05-31','0','0','1'),
+('11','Nathaniel','Custodio','dwadadaw123@gmail.com','1','2025-05-07','d1313123','2025-04-29','0000-00-00','2025-05-23','0','0','1'),
+('12','Nathaniel','Custodio','dwadawdaw231@gmail.com','2','2025-06-04','1231312','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('13','Nathaniel','Dadawdawq','dwadawdaw@gmai.com','1','2003-08-03','123131312312','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('14','Dwa','Dwadawdaw','dwaddwad123@gmail.com','2','2025-02-25','3123131212','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('15','Nathaniel','Custodio','dwadawdawd@gmail.com','2','2025-05-09','2313131231312312','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('16','Nathaniel','Damodwad','wadawdaw@gmail.com','2','2025-05-09','32312312','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('17','Nathaniel','Dwadawdwa','12345@gamil.com','2','2025-05-23','65341232','2025-05-08','2025-05-08','2026-05-08','0','0','1'),
+('18','Lj','Porras','dwadwadwadaw@g.com','2','2004-07-07','312312312312','2025-05-09','2025-05-09','2026-05-09','0','1','0'),
+('19','Brim','Stone','Brimstone@gmail.com','1','2012-02-15','312321131254543543','2025-09-29','2025-09-29','2026-09-29','0','1','0');
+
+--
+-- Table structure for table `membership_loads`
+--
+DROP TABLE IF EXISTS `membership_loads`;
+CREATE TABLE `membership_loads` (
+  `load_id` int(11) NOT NULL AUTO_INCREMENT,
+  `members_id` int(11) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `loaded_by` int(11) NOT NULL,
+  `load_date` datetime NOT NULL,
+  PRIMARY KEY (`load_id`),
+  KEY `members_id` (`members_id`),
+  KEY `loaded_by` (`loaded_by`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Table structure for table `membershiptb`
+--
+DROP TABLE IF EXISTS `membershiptb`;
+CREATE TABLE `membershiptb` (
+  `members_id` int(5) NOT NULL AUTO_INCREMENT,
+  `fname` varchar(127) NOT NULL,
+  `lname` varchar(127) NOT NULL,
+  `email` varchar(127) NOT NULL,
+  `rfid_code` varbinary(127) NOT NULL,
+  PRIMARY KEY (`members_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Table structure for table `payment_details`
+--
+DROP TABLE IF EXISTS `payment_details`;
+CREATE TABLE `payment_details` (
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaction_id` int(11) NOT NULL,
+  `payment_method` varchar(20) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `reference_number` varchar(50) DEFAULT NULL,
+  `change_amount` decimal(10,2) DEFAULT 0.00,
+  PRIMARY KEY (`payment_id`),
+  KEY `transaction_id` (`transaction_id`),
+  CONSTRAINT `payment_details_ibfk_1` FOREIGN KEY (`transaction_id`) REFERENCES `transactiontb` (`transact_id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=172 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `payment_details`
+--
+INSERT INTO `payment_details` VALUES
+('2','186','membership','234.36','0398859347','0.00'),
+('3','188','membership','234.36','0398859347','0.00'),
+('4','189','cash','114.58',NULL,'0.00'),
+('5','190','membership','114.58','0398859347','0.00'),
+('6','191','membership','252.00','0398859347','0.00'),
+('7','192','membership','252.00','0398859347','0.00'),
+('8','193','cash','252.00',NULL,'0.00'),
+('9','194','cash','300.00',NULL,'48.00'),
+('10','195','cash','300.00',NULL,'60.43'),
+('11','196','membership','240.00','0617999507','0.00'),
+('12','197','cash','700.00',NULL,'95.20'),
+('13','198','cash','450.00',NULL,'18.80'),
+('14','199','cash','200.00',NULL,'16.00'),
+('15','200','cash','300.00',NULL,'42.40'),
+('16','201','membership','240.00','0617999507','0.00'),
+('17','202','membership','375.00','0398859347','0.00'),
+('18','203','cash','200.00',NULL,'0.00'),
+('19','204','cash','10.00',NULL,'0.00'),
+('20','205','membership','250.00','0398859347','0.00'),
+('21','206','cash','200.00',NULL,'16.00'),
+('22','207','cash','40.00',NULL,'0.00'),
+('23','207','membership','200.00','0398859347','0.00'),
+('24','208','cash','200.00',NULL,'0.00'),
+('25','208','membership','20.00','0398859347','0.00'),
+('26','209','cash','2.00',NULL,'0.00'),
+('27','209','membership','200.00','0398859347','0.00'),
+('28','210','membership','240.00','0398859347','0.00'),
+('29','211','cash','202.00',NULL,'0.40'),
+('30','212','cash','300.00',NULL,'60.43'),
+('31','212','membership','10.00','0398859347','0.00'),
+('32','213','cash','230.00',NULL,'0.00'),
+('33','213','membership','10.00','0398859347','0.00'),
+('34','214','cash','300.00',NULL,'42.40'),
+('35','215','membership','146.00','0398859347','0.00'),
+('36','216','gcash','40.00','31231231231','0.00'),
+('37','216','membership','200.00','0398859347','0.00'),
+('38','217','cash','200.00',NULL,'0.00'),
+('39','217','membership','200.00','0398859347','0.00'),
+('40','218','cash','404.00',NULL,'0.80'),
+('41','219','cash','300.00',NULL,'42.40'),
+('42','220','cash','404.00',NULL,'0.80'),
+('53','221','cash','404.00',NULL,'0.80'),
+('54','222','cash','200.00',NULL,'0.00'),
+('55','222','membership','35.00','0398859347','0.00'),
+('56','223','cash','205.19',NULL,'0.00'),
+('57','223','membership','50.00','0398859347','0.00'),
+('58','225','cash','56.00',NULL,'0.00'),
+('59','225','membership','200.00','0398859347','0.00'),
+('60','226','cash','300.00',NULL,'42.40'),
+('61','227','cash','140.00',NULL,'0.00'),
+('62','228','cash','300.00',NULL,'25.60'),
+('63','229','cash','38.00',NULL,'0.00'),
+('64','229','membership','400.00','0398859347','0.00'),
+('65','230','gcash','244.00','9784231231','0.00'),
+('66','231','cash','300.00',NULL,'25.60'),
+('67','232','cash','300.00',NULL,'14.40'),
+('68','233','cash','75.00',NULL,'0.00'),
+('69','233','membership','300.00','0398859347','0.00'),
+('70','224','gcash','274.40','234567890','0.00'),
+('71','162','cash','130.00',NULL,'1.20'),
+('72','234','membership','417.00','0398859347','0.00'),
+('73','235','cash','571.20',NULL,'0.00'),
+('74','236','cash','100.00',NULL,'0.00'),
+('75','236','membership','275.00','0398859347','0.00'),
+('76','238','cash','404.00',NULL,'0.80'),
+('77','237','cash','300.00',NULL,'42.40'),
+('78','239','cash','300.00',NULL,'25.60'),
+('79','240','cash','400.00',NULL,'24.80'),
+('80','241','cash','100.00',NULL,'4.80'),
+('81','242','cash','130.00',NULL,'1.20'),
+('82','243','cash','130.00',NULL,'1.20'),
+('83','244','cash','160.00',NULL,'3.20'),
+('84','245','cash','135.00',NULL,'0.60'),
+('85','246','cash','300.00',NULL,'42.40'),
+('86','247','cash','100.00',NULL,'16.00'),
+('87','248','membership','249.00','0398859347','0.00'),
+('88','249','cash','300.00',NULL,'25.60'),
+('89','250','cash','200.00',NULL,'16.00'),
+('90','251','cash','130.00',NULL,'1.20'),
+('91','252','cash','300.00',NULL,'42.40'),
+('92','253','cash','56.00',NULL,'0.00'),
+('93','254','cash','130.00',NULL,'1.20'),
+('94','255','cash','130.00',NULL,'1.20'),
+('95','256','cash','130.00',NULL,'6.80'),
+('96','257','cash','130.00',NULL,'1.20'),
+('97','260','cash','235.00',NULL,'25.18'),
+('98','261','cash','300.00',NULL,'32.14'),
+('99','262','cash','230.00',NULL,'24.64'),
+('100','263','cash','115.00',NULL,'12.32'),
+('101','264','cash','75.00',NULL,'8.04'),
+('102','265','cash','150.00',NULL,'16.07'),
+('103','266','cash','200.00',NULL,'21.43'),
+('104','267','cash','107.00',NULL,'0.05'),
+('105','268','cash','107.00',NULL,'0.05'),
+('106','269','cash','107.00',NULL,'0.05'),
+('107','270','cash','107.00',NULL,'0.05'),
+('108','271','cash','107.00',NULL,'0.05'),
+('109','272','cash','107.00',NULL,'0.05'),
+('110','273','cash','107.00',NULL,'0.05'),
+('111','274','cash','329.00',NULL,'0.10'),
+('112','275','cash','115.00',NULL,'0.00'),
+('113','276','cash','115.00',NULL,'0.00'),
+('114','277','membership','107.00','0398859347','0.00'),
+('115','278','cash','80.00',NULL,'0.32'),
+('116','279','cash','115.00',NULL,'0.00'),
+('117','280','cash','345.00',NULL,'0.00'),
+('119','281','cash','115.00',NULL,'0.00'),
+('120','282','cash','115.00',NULL,'0.00'),
+('121','283','cash','195.00',NULL,'0.00'),
+('122','284','cash','115.00',NULL,'0.00'),
+('123','285','cash','115.00',NULL,'0.00'),
+('124','286','cash','80.00',NULL,'0.32'),
+('125','287','cash','75.00',NULL,'0.00'),
+('126','289','cash','100.00',NULL,'0.00'),
+('127','289','membership','127.00','0398859347','0.00'),
+('128','290','membership','110.00','0398859347','0.00'),
+('129','291','membership','102.30','0398859347','0.00'),
+('130','297','cash','115.00',NULL,'0.00'),
+('131','298','cash','115.00',NULL,'0.00'),
+('132','299','cash','80.00',NULL,'5.00'),
+('133','300','cash','200.00',NULL,'5.00'),
+('134','301','cash','340.00',NULL,'0.00'),
+('135','302','cash','90.00',NULL,'15.00'),
+('136','303','cash','250.00',NULL,'0.00'),
+('137','304','cash','1825.00',NULL,'0.00'),
+('138','305','cash','35.00',NULL,'0.36'),
+('139','306','cash','50.00',NULL,'0.00'),
+('140','307','cash','52.00',NULL,'0.04'),
+('141','308','cash','200.00',NULL,'0.00'),
+('142','309','cash','200.00',NULL,'0.00'),
+('143','310','cash','200.00',NULL,'0.00'),
+('144','311','cash','200.00',NULL,'0.00'),
+('145','312','cash','200.00',NULL,'0.00'),
+('146','313','gcash','200.00','2312312312312','0.00'),
+('147','315','cash','400.00',NULL,'55.00'),
+('148','316','cash','260.00',NULL,'0.00'),
+('149','317','cash','500.00',NULL,'50.00'),
+('150','318','cash','170.00',NULL,'5.00'),
+('151','319','gcash','305.00','23213125412','0.00'),
+('152','320','cash','600.00',NULL,'15.00'),
+('153','321','cash','1100.00',NULL,'5.00'),
+('154','322','cash','500.00',NULL,'90.00'),
+('155','323','cash','400.00',NULL,'60.00'),
+('156','324','cash','230.00',NULL,'0.00'),
+('157','325','cash','270.00',NULL,'0.00'),
+('158','326','cash','250.00',NULL,'20.00'),
+('159','327','cash','360.00',NULL,'0.00'),
+('160','328','cash','130.00',NULL,'1.20'),
+('161','329','cash','135.00',NULL,'0.60'),
+('162','330','cash','252.00',NULL,'0.00'),
+('163','331','cash','84.00',NULL,'0.00'),
+('164','332','membership','128.80','0617999507','0.00'),
+('165','333','membership','252.00','0617999507','0.00'),
+('166','334','membership','201.60','0398859347','0.00'),
+('167','335','cash','470.00',NULL,'10.80'),
+('168','336','cash','600.00',NULL,'0.80'),
+('169','337','cash','470.00',NULL,'2.80'),
+('170','338','cash','605.00',NULL,'0.20'),
+('171','339','cash','1350.00',NULL,'6.00');
+
+--
+-- Table structure for table `product`
+--
+DROP TABLE IF EXISTS `product`;
+CREATE TABLE `product` (
+  `product_id` int(10) NOT NULL AUTO_INCREMENT,
+  `image_path` text DEFAULT NULL,
+  `category_id` int(10) NOT NULL,
+  `subcat_id` int(10) NOT NULL,
+  `prodName` varchar(127) NOT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `cost` decimal(10,2) DEFAULT 0.00,
+  `calculated_cost` decimal(10,2) DEFAULT 0.00,
+  `size_id` int(10) NOT NULL,
+  `stock` int(10) NOT NULL DEFAULT 0,
+  `status` int(1) NOT NULL DEFAULT 1,
+  `vatable` int(1) NOT NULL DEFAULT 2,
+  `isActive` int(5) NOT NULL DEFAULT 1,
+  `isDeleted` int(5) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`product_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product`
+--
+INSERT INTO `product` VALUES
+('4','67f6bfc97f306.jpg','1','1','Vanilla','110.00','0.00','0.00','3','0','1','2','1','0'),
+('5','680327000eee5.jpg','1','1','Cappuccino','110.00','0.00','0.00','3','0','1','2','1','0'),
+('6','680325f518c76.jpg','1','1','Caramel','115.00','0.00','0.00','3','0','1','2','1','0'),
+('7','6803262e4e5a0.jpg','1','1','Spanish Latte','115.00','0.00','0.00','3','10','1','2','1','0'),
+('8','6803265b1bae0.jpg','1','1','Macchiato','120.00','0.00','0.00','3','0','1','2','1','0'),
+('9','680326a419c50.jpg','1','1','Coffee Jelly','120.00','0.00','0.00','3','10','1','2','1','0'),
+('10',NULL,'1','2','Latte','115.00','0.00','0.00','3','0','1','2','1','0'),
+('11',NULL,'1','2','Cappuccino','115.00','0.00','0.00','3','0','1','2','1','0'),
+('12',NULL,'1','2','Vanilla','125.00','0.00','0.00','3','0','1','2','1','0'),
+('13',NULL,'1','2','Macchiato','135.00','0.00','0.00','3','0','1','2','1','0'),
+('14',NULL,'1','2','Strawberry','135.00','0.00','0.00','3','0','1','2','1','0'),
+('15','67f6c4a072f78.jpg','2','4','Americano','75.00','0.00','0.00','1','10','1','2','1','0'),
+('16',NULL,'2','5','Ginger Tea','50.00','0.00','0.00','1','10','1','2','1','0'),
+('17','67f6c4c3da183.jpg','3','8','Blueberry Cheesecake','195.00','0.00','0.00','1','20','1','2','1','0'),
+('18','67f6c4e415ae8.jpg','4','6','Garlic Toast Bread','50.00','0.00','0.00','1','0','1','2','1','0'),
+('19','67f6c5112bdf4.jpg','5','9','Carbonara','85.00','0.00','0.00','1','0','1','2','1','0'),
+('20','67f6c52e70e4e.jpg','6','7','Student Pastil Meal','75.00','0.00','0.00','1','0','1','2','1','0'),
+('21',NULL,'1','3','Lemonade','75.00','0.00','0.00','3','0','1','2','1','0'),
+('23',NULL,'1','3','Lemonade','85.00','0.00','0.00','4','0','1','2','1','0'),
+('24','6803290b9c355.jpg','1','1','Vanilla','120.00','0.00','0.00','4','0','1','2','1','0'),
+('25',NULL,'1','1','Cappuccino','120.00','0.00','0.00','4','0','1','2','1','0'),
+('26',NULL,'1','1','Caramel','125.00','0.00','0.00','4','0','1','2','1','0'),
+('27',NULL,'1','1','Macchiato','130.00','0.00','0.00','4','30','1','2','1','0'),
+('28',NULL,'1','1','Mochaccino','130.00','0.00','0.00','4','10','1','2','1','0'),
+('29',NULL,'1','1','Coffee Jelly','130.00','0.00','0.00','4','0','1','2','1','0'),
+('49','680372d8680ad.jpg','4','6','Egg sandwich','65.00','0.00','0.00','1','10','1','2','1','0'),
+('50','6803734d19c7f.jpg','4','6','Ham Sandwich','75.00','0.00','0.00','1','31','1','2','1','0'),
+('51','prod_68037573e3108.jpg','5','9','Spaghetti w Garlic Toast','85.00','0.00','0.00','1','12','1','2','1','0'),
+('52','prod_6803760332041.jpg','5','9','Spanish Sardines Aglio Olio w Garlic Toast','95.00','0.00','0.00','1','76','1','2','1','0'),
+('53','680376a8d7397.jpg','5','9','Sea Food Aglio Olio','145.00','0.00','0.00','1','20','1','2','1','0'),
+('59',NULL,'3','8','231','32.00','0.00','0.00','1','0','1','2','0','1');
+
+--
+-- Table structure for table `product_ingredients`
+--
+DROP TABLE IF EXISTS `product_ingredients`;
+CREATE TABLE `product_ingredients` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `product_id` int(11) NOT NULL,
+  `ingredient_id` int(11) NOT NULL,
+  `quantity` decimal(10,2) NOT NULL,
+  `ingredient_cost` decimal(10,2) DEFAULT 0.00,
+  PRIMARY KEY (`id`),
+  KEY `product_id` (`product_id`),
+  KEY `ingredient_id` (`ingredient_id`),
+  CONSTRAINT `product_ingredients_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`product_id`),
+  CONSTRAINT `product_ingredients_ibfk_2` FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `product_ingredients`
+--
+INSERT INTO `product_ingredients` VALUES
+('1','53','1','123.00','0.00'),
+('2','53','2','10.00','0.00'),
+('3','53','2','1.00','0.00'),
+('4','4','3','1.00','0.00'),
+('5','4','4','15.00','0.00');
+
+--
+-- Table structure for table `purchase_order_items`
+--
+DROP TABLE IF EXISTS `purchase_order_items`;
+CREATE TABLE `purchase_order_items` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `purchase_order_id` int(11) NOT NULL,
+  `ingredient_id` int(11) NOT NULL,
+  `quantity` int(10) NOT NULL,
+  `unit_price` decimal(10,2) NOT NULL,
+  `total_price` decimal(10,2) NOT NULL,
+  `received_quantity` int(10) NOT NULL DEFAULT 0,
+  `received_date` datetime DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `purchase_order_id` (`purchase_order_id`),
+  KEY `ingredient_id` (`ingredient_id`),
+  CONSTRAINT `purchase_order_items_ibfk_1` FOREIGN KEY (`purchase_order_id`) REFERENCES `purchase_orders` (`id`),
+  CONSTRAINT `purchase_order_items_ibfk_2` FOREIGN KEY (`ingredient_id`) REFERENCES `ingredients` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `purchase_order_items`
+--
+INSERT INTO `purchase_order_items` VALUES
+('1','1','3','10','120.00','1200.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('2','2','1','1','130.00','130.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('3','3','6','1','10.00','10.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('4','4','3','1','7.00','7.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('5','5','2','3','120.00','360.00','3','2025-10-06 03:54:20','2025-10-03 05:59:19','2025-10-06 03:54:20'),
+('6','6','4','3','231.00','693.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('7','7','3','1','121.00','121.00','0',NULL,'2025-10-03 05:59:19','2025-10-03 05:59:19'),
+('8','8','2','1','1.00','1.00','1','2025-10-03 06:58:58','2025-10-03 05:59:19','2025-10-03 06:58:58'),
+('9','9','3','3','20.00','60.00','0',NULL,'2025-10-08 16:42:56','2025-10-08 16:42:56'),
+('10','9','5','2','130.00','260.00','0',NULL,'2025-10-08 16:42:56','2025-10-08 16:42:56');
+
+--
+-- Table structure for table `purchase_orders`
+--
+DROP TABLE IF EXISTS `purchase_orders`;
+CREATE TABLE `purchase_orders` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `supplier_id` int(11) NOT NULL,
+  `order_date` datetime NOT NULL DEFAULT current_timestamp(),
+  `expected_delivery` date DEFAULT NULL,
+  `received_date` datetime DEFAULT NULL,
+  `status` enum('pending','ordered','received','cancelled') NOT NULL DEFAULT 'pending',
+  `total_amount` decimal(10,2) DEFAULT 0.00,
+  `notes` text DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `supplier_id` (`supplier_id`),
+  KEY `created_by` (`created_by`),
+  CONSTRAINT `purchase_orders_ibfk_1` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`),
+  CONSTRAINT `purchase_orders_ibfk_2` FOREIGN KEY (`created_by`) REFERENCES `employee` (`employee_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `purchase_orders`
+--
+INSERT INTO `purchase_orders` VALUES
+('1','1','2025-09-12 03:48:21','2025-09-12',NULL,'pending','1200.00','','66'),
+('2','7','2025-09-26 10:41:33','2025-10-04',NULL,'pending','130.00','','54'),
+('3','2','2025-09-26 10:42:10','2025-09-27',NULL,'pending','10.00','','54'),
+('4','3','2025-09-26 20:54:39','2025-10-08',NULL,'pending','7.00','','54'),
+('5','3','2025-09-26 20:59:49','2025-10-08','2025-10-06 03:54:20','received','360.00','','54'),
+('6','3','2025-09-26 21:01:12','2025-10-09',NULL,'pending','693.00','','54'),
+('7','8','2025-09-26 21:02:24','2025-09-30',NULL,'pending','121.00','','54'),
+('8','8','2025-09-26 21:04:49','2025-10-07','2025-10-03 06:58:58','received','1.00','','54'),
+('9','1','2025-10-08 16:42:56','2025-10-29',NULL,'pending','320.00','','54');
+
+--
+-- Table structure for table `role`
+--
+DROP TABLE IF EXISTS `role`;
+CREATE TABLE `role` (
+  `roleID` int(3) NOT NULL AUTO_INCREMENT,
+  `role` varchar(127) NOT NULL,
+  PRIMARY KEY (`roleID`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `role`
+--
+INSERT INTO `role` VALUES
+('1','Admin'),
+('2','Cashier');
+
+--
+-- Table structure for table `sizes`
+--
+DROP TABLE IF EXISTS `sizes`;
+CREATE TABLE `sizes` (
+  `size_id` int(5) NOT NULL AUTO_INCREMENT,
+  `sizes` varchar(127) NOT NULL,
+  PRIMARY KEY (`size_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `sizes`
+--
+INSERT INTO `sizes` VALUES
+('1','N/A'),
+('2','Regular'),
+('3','Medium'),
+('4','Large');
+
+--
+-- Table structure for table `status`
+--
+DROP TABLE IF EXISTS `status`;
+CREATE TABLE `status` (
+  `status_id` int(1) NOT NULL AUTO_INCREMENT,
+  `status` varchar(50) NOT NULL,
+  PRIMARY KEY (`status_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `status`
+--
+INSERT INTO `status` VALUES
+('1','Active'),
+('2','InActive');
+
+--
+-- Table structure for table `subcat_tb`
+--
+DROP TABLE IF EXISTS `subcat_tb`;
+CREATE TABLE `subcat_tb` (
+  `subcat_id` int(10) NOT NULL AUTO_INCREMENT,
+  `cat_id` int(10) NOT NULL,
+  `subName` varchar(128) NOT NULL,
+  `status` int(1) NOT NULL,
+  PRIMARY KEY (`subcat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `subcat_tb`
+--
+INSERT INTO `subcat_tb` VALUES
+('1','1','Cold Coffee','0'),
+('2','1','Affogato','0'),
+('3','1','Fruit Tea','0'),
+('4','2','Hot Coffee','0'),
+('5','2','Tea','0'),
+('6','4','Snacks','0'),
+('7','6','Rice Meals','0'),
+('8','3','N/A','0'),
+('9','5','N/A','0');
+
+--
+-- Table structure for table `suppliers`
+--
+DROP TABLE IF EXISTS `suppliers`;
+CREATE TABLE `suppliers` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `contact_person` varchar(255) DEFAULT NULL,
+  `phone` varchar(20) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `city` varchar(100) NOT NULL,
+  `region` varchar(100) NOT NULL,
+  `postal_code` varchar(20) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `suppliers`
+--
+INSERT INTO `suppliers` VALUES
+('1','Daily Grime','Mr. Asimo','09499362','DGrime@gmail.com',' Colon Street University of San Carlos Cebu City 6000','Quezon City','NCR','1124',NULL,'2025-09-08 13:45:26'),
+('2','BrewSource Trading Corp.','Maria Santos (Sales Manager)','(02) 8891-4523','sales@brewsource.com.ph','21 P. Burgos St., Brgy. Poblacion, Makati City, Metro Manila','Makati City','NCR','','','2025-09-15 13:40:50'),
+('3','BeanWorks Supply Co.','John dela Cruz','(032) 411-7862','info@beanworks.ph','Unit 3A, Ramos Commercial Bldg., Colon St., Cebu City, Cebu',' Cebu City','Region VII','','','2025-09-15 13:41:57'),
+('4','CaféCraft Suppliers Inc.','Angela Reyes','(02) 8374-9210','service@cafecraft.ph','88 Magsaysay Ave., Brgy. Sta. Mesa','Quezon City','NCR','','','2025-09-15 13:42:43'),
+('5','Pinoy BrewMart Trading','Carlo Mendoza (Sales Officer)','(02) 8652-1487','contact@brewmartrading.ph','Blk. 5 Lot 12, Ortigas Ave. Ext., Cainta','Rizal','Region IV-A','','','2025-09-15 13:44:46'),
+('6','JavaLink Distribution Corp.','Kristine Flores (Marketing Manager)','(02) 8743-9965','support@javalink.ph','15 Narra St., Brgy. Kapitolyo','Pasig City','NCR','','','2025-09-15 13:45:27'),
+('7','BaristaPro Supplies & Ingredients','Miguel Aquino','(082) 227-4456','','G/F Unit 102, Abad Santos Bldg., Davao City, Davao del Sur','Davao City','Region XI','','','2025-09-15 13:46:21'),
+('8','CuppaBlend Ingredients Trading','Janine Lim','(02) 8781-5540','cuppablend@trading.ph','7th Ave., Bonifacio Global City, Taguig, Metro Manila','Manila','NCR','','','2025-09-15 13:47:17'),
+('9','BrewMaster','Queen of Pain','(02) 8891-45231','','#4 Paso De Blas, BagBaguin','Valenzuela City','NCR','','','2025-09-26 10:53:38');
+
+--
+-- Table structure for table `transactiontb`
+--
+DROP TABLE IF EXISTS `transactiontb`;
+CREATE TABLE `transactiontb` (
+  `transact_id` int(10) NOT NULL AUTO_INCREMENT,
+  `transactionID` text DEFAULT NULL,
+  `order` text NOT NULL,
+  `paymentMethod` varchar(127) NOT NULL,
+  `reference` varchar(128) DEFAULT NULL,
+  `orderType` varchar(127) DEFAULT NULL,
+  `discountType` varchar(127) DEFAULT NULL,
+  `discountAmount` text DEFAULT NULL,
+  `total` decimal(10,2) NOT NULL,
+  `amountReceived` decimal(10,2) NOT NULL,
+  `change` decimal(10,2) NOT NULL,
+  `time` time DEFAULT NULL,
+  `date` date DEFAULT NULL,
+  `status` int(1) NOT NULL DEFAULT 0,
+  `members_id` int(10) DEFAULT NULL,
+  `customerName` varchar(127) DEFAULT NULL,
+  `employee_id` int(10) DEFAULT NULL,
+  `reason` text DEFAULT NULL,
+  PRIMARY KEY (`transact_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=340 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `transactiontb`
+--
+INSERT INTO `transactiontb` VALUES
+('5',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','1000.00','736.80','06:53:07','2025-04-04','0',NULL,NULL,NULL,NULL),
+('6',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','1000.00','736.80','13:02:12','2025-04-04','0',NULL,NULL,NULL,NULL),
+('7',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','1000.00','736.80','13:02:41','2025-04-04','0',NULL,NULL,NULL,NULL),
+('8',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','500.00','236.80','13:03:04','2025-04-04','0',NULL,NULL,NULL,NULL),
+('9',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00','300.00','48.00','13:04:09','2025-04-04','0',NULL,NULL,NULL,NULL),
+('10',NULL,'[{\"productId\":\"21\",\"sizeId\":\"3\",\"name\":\"Lemonade\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00','100.00','16.00','13:07:59','2025-04-04','0',NULL,NULL,NULL,NULL),
+('11',NULL,'[{\"productId\":\"21\",\"sizeId\":\"3\",\"name\":\"Lemonade\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00','100.00','16.00','13:08:03','2025-04-04','0',NULL,NULL,NULL,NULL),
+('12',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'257.60','500.00','242.40','13:09:31','2025-04-04','0',NULL,NULL,NULL,NULL),
+('13',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','300.00','36.80','13:11:01','2025-04-04','0',NULL,NULL,NULL,NULL),
+('14',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','200.00','65.60','13:25:59','2025-04-04','0',NULL,NULL,NULL,NULL),
+('15',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','200.00','65.60','13:26:01','2025-04-04','0',NULL,NULL,NULL,NULL),
+('16',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','200.00','65.60','13:26:01','2025-04-04','0',NULL,NULL,NULL,NULL),
+('17',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','200.00','65.60','13:26:01','2025-04-04','0',NULL,NULL,NULL,NULL),
+('18',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130}]','cash',NULL,'',NULL,NULL,'145.60','200.00','54.40','13:56:50','2025-04-04','0',NULL,NULL,NULL,NULL),
+('19',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','140.00','5.60','14:02:33','2025-04-04','0',NULL,NULL,NULL,NULL),
+('20',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'257.60','500.00','242.40','23:21:38','2025-04-05','0',NULL,NULL,NULL,NULL),
+('21',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','200.00','71.20','23:22:38','2025-04-05','0',NULL,NULL,NULL,NULL),
+('22',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40','200.00','65.60','23:24:03','2025-04-05','0',NULL,NULL,NULL,NULL),
+('23',NULL,'[{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'268.80','300.00','31.20','23:24:55','2025-04-05','0',NULL,NULL,NULL,NULL),
+('24',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20','300.00','36.80','22:10:07','2025-04-06','0',NULL,NULL,NULL,NULL),
+('25',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'274.40','300.00','25.60','22:10:32','2025-04-06','0',NULL,NULL,NULL,NULL),
+('26',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'274.40','300.00','25.60','22:11:08','2025-04-06','0',NULL,NULL,NULL,NULL),
+('27',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'268.80','300.00','31.20','22:11:57','2025-04-06','0',NULL,NULL,NULL,NULL),
+('28',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":7,\"price\":120,\"total\":840}]','cash',NULL,'',NULL,NULL,'1590.40','2000.00','409.60','02:58:16','2025-04-10','0',NULL,NULL,NULL,NULL),
+('29',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00','1000.00','748.00','02:59:04','2025-04-10','0',NULL,NULL,NULL,NULL),
+('30',NULL,'[{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":2,\"price\":115,\"total\":230}]','cash',NULL,'',NULL,NULL,'257.60','1000.00','742.40','03:00:31','2025-04-10','0',NULL,NULL,NULL,NULL),
+('31',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00','300.00','48.00','13:57:52','2025-04-19','0',NULL,NULL,NULL,NULL),
+('32',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00','300.00','48.00','13:59:08','2025-04-19','0',NULL,NULL,NULL,NULL),
+('33',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                          Medium\\n                                          \",\"quantity\":5,\"price\":110,\"total\":550}]','cash',NULL,'',NULL,NULL,'616.00','616.00','0.00','19:21:45','2025-04-19','0',NULL,NULL,NULL,NULL),
+('34',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','19:38:48','2025-04-19','0',NULL,NULL,NULL,NULL),
+('35',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":12,\"price\":110,\"total\":1320},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":12,\"price\":110,\"total\":1320}]','cash',NULL,'',NULL,NULL,'2956.80','3000.00','43.20','19:41:21','2025-04-19','0',NULL,NULL,NULL,NULL),
+('36',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','01:44:42','2025-04-20','0',NULL,NULL,NULL,NULL),
+('37',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','01:50:35','2025-04-20','0',NULL,NULL,NULL,NULL),
+('38',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','01:51:58','2025-04-20','0',NULL,NULL,NULL,NULL),
+('39',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:01:40','2025-04-20','0',NULL,NULL,NULL,NULL),
+('40',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:08:37','2025-04-20','0',NULL,NULL,NULL,NULL),
+('41',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:09:58','2025-04-20','0',NULL,NULL,NULL,NULL),
+('42',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:14:19','2025-04-20','0',NULL,NULL,NULL,NULL),
+('43',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:15:02','2025-04-20','0',NULL,NULL,NULL,NULL),
+('44',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','02:17:28','2025-04-20','0',NULL,NULL,NULL,NULL),
+('45',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:18:40','2025-04-20','0',NULL,NULL,NULL,NULL),
+('46',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:22:12','2025-04-20','0',NULL,NULL,NULL,NULL),
+('47',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:31:24','2025-04-20','0',NULL,NULL,NULL,NULL),
+('48',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','02:44:53','2025-04-20','0',NULL,NULL,NULL,NULL),
+('49',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','02:48:37','2025-04-20','0',NULL,NULL,NULL,NULL),
+('50',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','400.00','24.80','03:02:05','2025-04-20','0',NULL,NULL,NULL,NULL),
+('51',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','130.00','6.80','03:06:25','2025-04-20','0',NULL,NULL,NULL,NULL),
+('52',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','200.00','76.80','03:09:08','2025-04-20','0',NULL,NULL,NULL,NULL),
+('53',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','03:10:21','2025-04-20','0',NULL,NULL,NULL,NULL),
+('54',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":3,\"price\":110,\"total\":330},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":3,\"price\":115,\"total\":345},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":2,\"price\":120,\"total\":240},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":120,\"total\":120},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"10\",\"size_id\":\"3\",\"product_name\":\"Latte\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"11\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"13\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":135,\"total\":135},{\"product_id\":\"14\",\"size_id\":\"3\",\"product_name\":\"Strawberry\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":8,\"price\":135,\"total\":1080},{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":10,\"price\":75,\"total\":750}]','cash',NULL,'',NULL,NULL,'3869.60','4000.00','130.40','00:23:28','2025-04-21','0',NULL,NULL,NULL,NULL),
+('58',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20','375.20','0.00','12:26:09','2025-04-25','0',NULL,NULL,NULL,NULL),
+('59',NULL,'[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00','84.00','0.00','12:30:21','2025-04-25','0',NULL,NULL,NULL,NULL),
+('63',NULL,'[{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":85,\"total\":85},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":85,\"total\":85},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":3,\"price\":145,\"total\":435}]','cash',NULL,'',NULL,NULL,'677.60','680.00','2.40','13:52:31','2025-04-25','0',NULL,NULL,NULL,NULL),
+('64',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','13:53:22','2025-04-25','0',NULL,NULL,NULL,NULL),
+('65',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40','300.00','53.60','13:54:23','2025-04-25','0',NULL,NULL,NULL,NULL),
+('72',NULL,'[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','128.90','0.10','11:59:33','2025-04-27','0',NULL,NULL,NULL,NULL),
+('73',NULL,'[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00','84.00','0.00','12:03:45','2025-04-27','0',NULL,NULL,NULL,NULL),
+('74',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','123.20','0.00','12:04:24','2025-04-27','0',NULL,NULL,NULL,NULL),
+('75',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','123.20','0.00','12:05:05','2025-04-27','0',NULL,NULL,NULL,NULL),
+('76',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','129.00','0.20','12:05:34','2025-04-27','0',NULL,NULL,NULL,NULL),
+('77',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40','218.40','0.00','12:06:10','2025-04-27','0',NULL,NULL,NULL,NULL),
+('78',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','128.90','0.10','12:07:12','2025-04-27','0',NULL,NULL,NULL,NULL),
+('79',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40','218.40','0.00','12:07:35','2025-04-27','0',NULL,NULL,NULL,NULL),
+('80',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40','218.40','0.00','12:08:44','2025-04-27','0',NULL,NULL,NULL,NULL),
+('81',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40','218.40','0.00','12:09:14','2025-04-27','0',NULL,NULL,NULL,NULL),
+('82',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','128.80','0.00','12:10:13','2025-04-27','0',NULL,NULL,NULL,NULL),
+('83',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','124.00','0.80','12:10:36','2025-04-27','0',NULL,NULL,NULL,NULL),
+('84',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','130.00','1.20','13:41:53','2025-04-27','0',NULL,NULL,NULL,NULL),
+('85',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','130.00','1.20','13:43:56','2025-04-27','0',NULL,NULL,NULL,NULL),
+('86',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','123.20','0.00','13:46:15','2025-04-27','0',NULL,NULL,NULL,NULL),
+('87',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','123.20','0.00','13:50:25','2025-04-27','0',NULL,NULL,NULL,NULL),
+('88',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20','123.20','0.00','13:50:44','2025-04-27','0',NULL,NULL,NULL,NULL),
+('96',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,'0','257.60','300.00','42.40','02:42:58','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL),
+('97','250427-020528','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','130.00','1.20','02:05:35','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL),
+('98','250428-085439','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','130.00','1.20','08:54:45','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL),
+('100','250428-091758','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,'0','128.80','130.00','1.20','10:03:10','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL),
+('101','250428-100132','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Lat..\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80','130.00','1.20','10:01:37','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL),
+('102','250428-012314','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80','130.00','1.20','01:23:35','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL),
+('103','250428-012344','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80','139.00','10.20','01:23:54','2025-04-29','0','1','Walk-in Customer',NULL,NULL),
+('104','250428-012622','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80','130.00','1.20','01:26:31','2025-04-29','0','1','Walk-in Customer',NULL,NULL),
+('105','250428-012635','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80','139.00','10.20','01:26:46','2025-04-29','0','1','Walk-in Customer',NULL,NULL),
+('106','250428-012656','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80','130.00','1.20','01:27:02','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL),
+('107','250428-012704','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,NULL,NULL,'0','252.00','300.00','48.00','01:27:33','2025-04-29','0','1','Walk-in Customer',NULL,NULL),
+('109','250428-022638','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":88,\"discounted\":true,\"discount_amount\":22},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,'senior','45','180.00','230.00','50.00','02:26:56','2025-04-29','0','1','Walk-in Customer',NULL,NULL),
+('110','250501-105609','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino..\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','397.60','400.00','2.40','10:56:20','2025-05-01','0','1','Walk-in Customer',NULL,NULL),
+('111','250501-072801','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano..\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry C..\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwic..\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwic..\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','459.20','500.00','40.80','07:40:07','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL),
+('112','250502-092335','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','gcash',NULL,NULL,NULL,'0','128.80','128.80','0.00','09:24:57','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL),
+('113','250502-100953','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','123.20','123.20','0.00','10:15:19','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL),
+('114','250502-115232','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','352.80','400.00','47.20','12:15:23','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL),
+('162','250503-031836','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','hold',NULL,'dinein',NULL,'0','128.80','0.00','0.00','01:31:12','2025-05-05','0',NULL,'Walk-in Customer',NULL,NULL),
+('163','250503-042732','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60','300.00','42.40','04:27:32','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('164','250503-042952','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60','300.00','42.40','04:29:52','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('165','250503-043216','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','04:32:16','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('166','250503-044249','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','128.80','129.00','0.20','04:42:49','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('167','250503-044742','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','04:47:42','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('168','250503-045337','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','04:53:37','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('169','250503-045829','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','04:58:29','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('170','250503-050313','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','','dinein','membership','8.05','119.78','119.78','0.00','05:03:13','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('171','250504-104347','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60','300.00','42.40','10:43:47','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('172','250504-104516','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":16,\"price\":195,\"total\":3120,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','3494.40','3500.00','5.60','10:45:16','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('173','250504-104606','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":5,\"price\":195,\"total\":975,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','1092.00','1100.00','8.00','10:46:06','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('174','250504-104652','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":34,\"price\":115,\"total\":3910,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','4379.20','4400.00','20.80','10:46:52','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('175','250504-104736','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":30,\"price\":75,\"total\":2250,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','2520.00','2600.00','80.00','10:47:36','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('176','250504-111730','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','takeout',NULL,'0','257.60','300.00','42.40','11:17:30','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('177','250504-120218','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','cash','','dinein','senior','46','184.00','200.00','16.00','12:02:18','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('178','250504-120928','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":5,\"price\":75,\"total\":375,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','548.80','600.00','51.20','12:09:28','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('179','250504-125552','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','12:55:52','2025-05-04','2',NULL,'Walk-in Customer','66','lasang panis'),
+('180','250504-125656','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','12:56:56','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('181','250504-125807','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40','300.00','25.60','12:58:07','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('182','250504-133729','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60','300.00','42.40','13:37:29','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('183','250504-135045','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":111.6,\"discounted\":true,\"discount_amount\":8.4}]','cash','','dinein','membership','24.15','359.35','0.00','0.00','13:50:45','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('186','250504-140507','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','15.75','234.36','0.00','0.00','14:05:07','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('187','250504-141348','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130}]','hold',NULL,NULL,NULL,NULL,'403.20','0.00','0.00','14:14:00','2025-05-04','0',NULL,'Walk-in Customer',NULL,NULL),
+('188','250504-142518','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','15.75','234.36','0.00','0.00','14:25:18','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('189','250504-144105','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001}]','',NULL,'dinein','membership','7.7','114.58','0.00','0.00','14:41:05','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('190','250504-144142','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001}]','',NULL,'dinein','membership','7.7','114.58','0.00','0.00','14:41:42','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('191','250504-145905','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','252.00','0.00','0.00','14:59:05','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('192','250504-145921','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein','membership','0','252.00','0.00','0.00','14:59:21','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('193','250504-150858','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','252.00','0.00','0.00','15:08:58','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('194','250504-151814','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','252.00','0.00','0.00','15:18:14','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('195','250504-152150','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:21:50','2025-05-04','0','5','Nathaniel Custodio','66',NULL),
+('196','250504-152226','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:22:26','2025-05-04','0','5','Nathaniel Custodio','66',NULL),
+('197','250504-152408','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','604.80','0.00','0.00','15:24:08','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('198','250504-152451','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','431.20','0.00','0.00','15:24:51','2025-05-04','0',NULL,'ikaw bahala','66',NULL),
+('199','250504-152626','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','',NULL,'dinein','senior','46','184.00','0.00','0.00','15:26:26','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('200','250504-153034','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','15:30:34','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('201','250504-153102','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:31:02','2025-05-04','0','5','Nathaniel Custodio','66',NULL),
+('202','250504-154118','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','',NULL,'dinein','membership','25.2','374.98','0.00','0.00','15:41:18','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('203','250504-154839','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','15:48:39','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('204','250504-155132','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:51:32','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('205','250504-155152','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:51:52','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('206','250504-155221','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','',NULL,'dinein','senior','46','184.00','0.00','0.00','15:52:21','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('207','250504-155303','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','15:53:03','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('208','250504-160116','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:01:16','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('209','250504-162446','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:24:46','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('210','250504-163536','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:35:36','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('211','250504-163606','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','201.60','0.00','0.00','16:36:06','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('212','250504-163707','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:37:07','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('213','250504-163917','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:39:17','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('214','250504-163942','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','16:39:42','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('215','250504-164023','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":60.45,\"discounted\":true,\"discount_amount\":4.550000000000001},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001}]','',NULL,'dinein','membership','9.8','145.82','0.00','0.00','16:40:23','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('216','250504-164117','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','16:41:17','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('217','250504-165745','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','',NULL,'dinein','membership','25.2','374.98','0.00','0.00','16:57:45','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('218','250504-170203','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','403.20','0.00','0.00','17:02:03','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('219','250504-171612','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','17:16:12','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('220','250504-171636','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','403.20','0.00','0.00','17:16:36','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('221','250504-182423','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','403.20','0.00','0.00','18:24:23','2025-05-04','0',NULL,'Walk-in Customer','66',NULL),
+('222','250504-182507','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','15.75','234.36','0.00','0.00','18:25:07','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('223','250504-183148','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','',NULL,'dinein','membership','17.15','255.19','0.00','0.00','18:31:48','2025-05-04','0','1','Lady Joy Porras','66',NULL),
+('224','250504-190057','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','hold',NULL,'dinein',NULL,'0','274.40','0.00','0.00','01:30:22','2025-05-05','0',NULL,'Walk-in Customer',NULL,NULL),
+('225','250504-190351','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','',NULL,'dinein','membership','17.15','255.19','0.00','0.00','19:03:51','2025-05-04','0','1','Lady Joy Porras','54',NULL),
+('226','250504-191216','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','19:12:16','2025-05-04','0',NULL,'Walk-in Customer','54',NULL),
+('227','250504-191320','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','140.00','0.00','0.00','19:13:20','2025-05-04','0',NULL,'Walk-in Customer','54',NULL),
+('228','250504-012152','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','274.40','0.00','0.00','01:21:52','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('229','250504-012240','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":60.45,\"discounted\":true,\"discount_amount\":4.550000000000001},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001}]','',NULL,'dinein','membership','29.4','437.47','0.00','0.00','01:22:40','2025-05-05','0','1','Lady Joy Porras','66',NULL),
+('230','250504-012323','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":60,\"discounted\":true,\"discount_amount\":15}]','',NULL,'dinein','pwd','61','244.00','0.00','0.00','01:23:23','2025-05-05','0',NULL,'Herras','66',NULL),
+('231','250504-012353','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','274.40','0.00','0.00','01:23:53','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('232','250504-012834','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','285.60','0.00','0.00','01:28:34','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('233','250504-012951','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','',NULL,'dinein','membership','25.2','374.98','0.00','0.00','01:29:51','2025-05-05','0','1','Lady Joy Porras','66',NULL),
+('234','250504-013140','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":3,\"price\":75,\"total\":209.25,\"discounted\":true,\"discount_amount\":5.250000000000001}]','hold',NULL,'dinein','membership','28','416.64','0.00','0.00','01:33:43','2025-05-05','0','1','Lady Joy Porras',NULL,NULL),
+('235','250504-013346','[{\"product_id\":\"11\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"12\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":125,\"total\":125,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"13\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"Medium\",\"quantity\":1,\"price\":135,\"total\":135,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"14\",\"size_id\":\"3\",\"product_name\":\"Strawberry\",\"size\":\"Medium\",\"quantity\":1,\"price\":135,\"total\":135,\"discounted\":false,\"discount_amount\":0}]','hold',NULL,'dinein',NULL,'0','571.20','0.00','0.00','01:36:51','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('236','250504-014048','[{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','25.2','374.98','0.00','0.00','01:40:48','2025-05-05','0','1','Lady Joy Porras','66',NULL),
+('237','250504-014137','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','hold',NULL,'dinein',NULL,'0','257.60','0.00','0.00','01:57:46','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('238','250504-014340','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','hold',NULL,'dinein',NULL,'0','403.20','0.00','0.00','01:57:07','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('239','250504-073027','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','274.40','0.00','0.00','07:30:27','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('240','250504-073347','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','375.20','0.00','0.00','07:33:47','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('241','250504-073804','[{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','95.20','0.00','0.00','07:38:04','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('242','250504-074004','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','07:40:04','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('243','250504-074031','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','07:40:31','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('244','250504-074128','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','156.80','0.00','0.00','07:41:28','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('245','250504-074232','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','134.40','0.00','0.00','07:42:32','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('246','250504-074500','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','07:45:00','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('247','250504-074558','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','84.00','0.00','0.00','07:45:58','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('248','250504-074750','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','16.1','239.57','0.00','0.00','07:47:50','2025-05-05','0','1','Lady Joy Porras','66',NULL),
+('249','250504-075108','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','274.40','0.00','0.00','07:51:08','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('250','250504-075146','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','',NULL,'dinein','senior','46','184.00','0.00','0.00','07:51:46','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('251','250505-083523','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','08:35:23','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('252','250505-083832','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','257.60','0.00','0.00','08:38:32','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('253','250505-083937','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','56.00','0.00','0.00','08:39:37','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('254','250505-084246','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','08:42:46','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('255','250505-084358','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','08:43:58','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('256','250505-084415','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','123.20','0.00','0.00','08:44:15','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('257','250505-084601','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','128.80','0.00','0.00','08:46:01','2025-05-05','0',NULL,'Walk-in Customer','66',NULL),
+('258','250507-203356','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','hold',NULL,NULL,NULL,NULL,'123.20','0.00','0.00','20:34:04','2025-05-07','0',NULL,'Walk-in Customer',NULL,NULL),
+('260','250509-142854','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":null,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','209.82','0.00','0.00','14:28:54','2025-05-09','0',NULL,'Walk-in Customer','54',NULL),
+('261','250509-143001','[{\"product_id\":\"membership\",\"size_id\":\"renewal\",\"product_name\":\"Membership Renewal Fee\",\"size\":\"N/A\",\"quantity\":null,\"price\":300,\"total\":300,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','267.86','0.00','0.00','14:30:01','2025-05-09','0',NULL,'Walk-in Customer','54',NULL),
+('262','250509-144006','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','205.36','0.00','0.00','14:40:06','2025-05-09','0',NULL,'Walk-in Customer','54',NULL),
+('263','250509-144031','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','102.68','0.00','0.00','14:40:31','2025-05-09','0',NULL,'Walk-in Customer','54',NULL),
+('264','250509-144051','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":null,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','66.96','0.00','0.00','14:40:51','2025-05-09','0',NULL,'Walk-in Customer','54',NULL),
+('265','250510-144032','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"quantity\":null,\"price\":150,\"total\":150,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','133.93','0.00','0.00','14:40:32','2025-05-10','0',NULL,'Walk-in Customer','54',NULL),
+('266','250510-151342','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"quantity\":null,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dinein',NULL,'0','178.57','0.00','0.00','15:13:42','2025-05-10','0',NULL,'Walk-in Customer','54',NULL),
+('267','250510-034321','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:43:21','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('268','250510-035028','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:50:28','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('269','250510-035121','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:51:21','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('270','250510-035239','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:52:39','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('271','250510-035501','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:55:01','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('272','250510-035606','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dinein','membership','8.05','0.00','0.00','0.00','03:56:06','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('273','250510-040405','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dine-in','membership','8.05','0.00','0.00','0.00','04:04:05','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('274','250511-122754','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":230,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dine-in','membership','16.1','0.00','0.00','0.00','12:27:54','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('275','250511-123121','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','12:31:21','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('276','250511-123525','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','12:35:25','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('277','250511-123631','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','',NULL,'dine-in','membership','8.05','0.00','0.00','0.00','12:36:31','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('278','250511-123726','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23}]','',NULL,'dine-in','pwd','23','0.00','0.00','0.00','12:37:26','2025-05-11','0',NULL,'dwadawadsd','66',NULL),
+('279','250511-132702','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:27:02','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('280','250511-132712','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":3,\"price\":115,\"total\":345,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:27:12','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('281','250511-133845','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:38:45','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('282','250511-134015','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:40:15','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('283','250511-134104','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:41:04','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('284','250511-134248','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','0.00','0.00','0.00','13:42:48','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('285','250511-135558','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','115.00','0.00','0.00','13:55:58','2025-05-11','0',NULL,'Walk-in Customer','66',NULL),
+('286','250511-135636','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23}]','',NULL,'dine-in','pwd','23','79.68','0.00','0.00','13:56:36','2025-05-11','0',NULL,'dwadaw','66',NULL),
+('287','250511-135751','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','75.00','0.00','0.00','13:57:51','2025-05-11','2',NULL,'Walk-in Customer','66','panis at may ipis pang lumulutang'),
+('289','250511-145503','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":true,\"discount_amount\":8.4}]','',NULL,'dine-in','membership','8.4','226.60','0.00','0.00','14:55:03','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('290','250511-182126','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in','membership','0','110.00','0.00','0.00','18:21:26','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('291','250511-184542','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":true,\"discount_amount\":7.700000000000001}]','',NULL,'dine-in','membership','7.7','102.30','0.00','0.00','18:45:42','2025-05-11','0','1','Lady Joy Porras','66',NULL),
+('296','250512-211715','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115}]','hold',NULL,NULL,NULL,NULL,'128.80','0.00','0.00','21:17:22','2025-05-12','0',NULL,'Walk-in Customer','66',NULL),
+('297','250512-003310','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','115.00','0.00','0.00','00:33:10','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('298','250512-021925','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','115.00','0.00','0.00','02:19:25','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('299','250512-022025','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','75.00','0.00','0.00','02:20:25','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('300','250512-022034','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"category\":\"Desserts\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','195.00','0.00','0.00','02:20:34','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('301','250512-022050','[{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":4,\"price\":85,\"total\":340,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','340.00','0.00','0.00','02:20:50','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('302','250512-022112','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"category\":\"Food Menu\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','75.00','0.00','0.00','02:21:12','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('303','250512-025713','[{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','250.00','0.00','0.00','02:57:13','2025-05-13','0',NULL,'Walk-in Customer','66',NULL),
+('304','250513-094444','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":7,\"price\":50,\"total\":350,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"category\":\"Desserts\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":2,\"price\":65,\"total\":130,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":2,\"price\":75,\"total\":150,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":85,\"total\":170,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":95,\"total\":190,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":145,\"total\":290,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"category\":\"Food Menu\",\"quantity\":4,\"price\":75,\"total\":300,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','1825.00','0.00','0.00','09:44:44','2025-05-13','0',NULL,'Walk-in Customer','54',NULL),
+('305','250516-020934','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":true,\"discount_amount\":10}]','',NULL,'dine-in','pwd','10','34.64','0.00','0.00','02:09:34','2025-05-17','0',NULL,'dawd','54',NULL),
+('306','250516-022814','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','50.00','0.00','0.00','02:28:14','2025-05-17','0',NULL,'Walk-in Customer','54',NULL),
+('307','250516-022900','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":true,\"discount_amount\":15}]','',NULL,'dine-in','pwd','15','51.96','0.00','0.00','02:29:00','2025-05-17','0',NULL,'dwada','54',NULL),
+('308','250516-031114','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','03:11:14','2025-05-17','0','5','Nathaniel Custodio','66',NULL),
+('309','250520-100835','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','10:08:35','2025-05-20','0','5','Nathaniel Custodio','54',NULL),
+('310','250520-102548','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','10:25:48','2025-05-20','0','5','Nathaniel Custodio','54',NULL),
+('311','250520-103022','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','10:30:22','2025-05-20','0','5','Nathaniel Custodio','54',NULL),
+('312','250520-111709','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','11:17:09','2025-05-20','0','5','Nathaniel Custodio','54',NULL),
+('313','250520-111910','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','200.00','0.00','0.00','11:19:10','2025-05-20','0','5','Nathaniel Custodio','54',NULL),
+('315','250825-223353','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":3,\"price\":115,\"total\":345,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','345.00','0.00','0.00','22:33:53','2025-08-25','0',NULL,'Walk-in Customer','66',NULL),
+('316','250910-010836','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":145,\"total\":145,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','260.00','0.00','0.00','01:08:36','2025-09-11','0',NULL,'Walk-in Customer','66',NULL),
+('317','250911-001015','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":3,\"price\":50,\"total\":150,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','450.00','0.00','0.00','00:10:15','2025-09-12','0',NULL,'Walk-in Customer','66',NULL),
+('318','250914-154835','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','165.00','0.00','0.00','15:48:35','2025-09-14','0',NULL,'Walk-in Customer','66',NULL),
+('319','250927-035326','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"24\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','305.00','0.00','0.00','03:53:26','2025-09-28','0',NULL,'Walk-in Customer','54',NULL),
+('320','250927-035440','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','585.00','0.00','0.00','03:54:40','2025-09-28','0',NULL,'Walk-in Customer','54',NULL),
+('321','250927-035557','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":5,\"price\":65,\"total\":325,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":5,\"price\":115,\"total\":575,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','1095.00','0.00','0.00','03:55:57','2025-09-28','0',NULL,'Walk-in Customer','54',NULL),
+('322','250927-040307','[{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":145,\"total\":145,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','410.00','0.00','0.00','04:03:07','2025-09-28','0',NULL,'Walk-in Customer','54',NULL),
+('323','250927-040412','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','340.00','0.00','0.00','04:04:12','2025-09-28','0',NULL,'Walk-in Customer','54',NULL),
+('324','250928-005153','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','230.00','0.00','0.00','00:51:54','2025-09-29','0',NULL,'Walk-in Customer','54',NULL),
+('325','250928-010418','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','270.00','0.00','0.00','01:04:19','2025-09-29','0',NULL,'Walk-in Customer','54',NULL),
+('326','250928-010456','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','230.00','0.00','0.00','01:04:56','2025-09-29','0',NULL,'Walk-in Customer','54',NULL),
+('327','250928-013803','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','360.00','0.00','0.00','01:38:03','2025-09-29','0',NULL,'Walk-in Customer','54',NULL),
+('328','251001-182353','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','128.80','0.00','0.00','18:23:53','2025-10-01','0',NULL,'Walk-in Customer','70',NULL),
+('329','251003-183555','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','134.40','0.00','0.00','18:35:55','2025-10-03','0',NULL,'Walk-in Customer','70',NULL),
+('330','251003-040818','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','252.00','0.00','0.00','04:08:18','2025-10-04','0',NULL,'Walk-in Customer','70',NULL),
+('331','251003-041128','[{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','84.00','0.00','0.00','04:11:28','2025-10-04','0',NULL,'Walk-in Customer','70',NULL),
+('332','251005-190501','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in','membership','0','128.80','0.00','0.00','19:05:01','2025-10-05','0','5','Nathaniel Custodio','70',NULL),
+('333','251005-190550','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in','membership','0','252.00','0.00','0.00','19:05:50','2025-10-05','0','5','Nathaniel Custodio','70',NULL),
+('334','251005-191800','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in','membership','0','201.60','0.00','0.00','19:18:00','2025-10-05','0','1','Lady Joy Porras','70',NULL),
+('335','251005-234928','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','459.20','0.00','0.00','23:49:29','2025-10-05','0',NULL,'Walk-in Customer','70',NULL),
+('336','251005-235017','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','599.20','0.00','0.00','23:50:18','2025-10-05','0',NULL,'Walk-in Customer','70',NULL),
+('337','251005-033529','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23,\"vat_exempt\":true,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in','pwd','23','467.20','0.00','0.00','03:35:29','2025-10-06','0',NULL,'12312','70',NULL),
+('338','251008-213830','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','604.80','0.00','0.00','21:38:30','2025-10-08','0',NULL,'Walk-in Customer','54',NULL),
+('339','251008-214147','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino (20%)\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":2,\"price\":95,\"total\":190,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','',NULL,'dine-in',NULL,'0','1344.00','0.00','0.00','21:41:47','2025-10-08','0',NULL,'Walk-in Customer','54',NULL);
+
+--
+-- Table structure for table `vat`
+--
+DROP TABLE IF EXISTS `vat`;
+CREATE TABLE `vat` (
+  `vat_id` int(5) NOT NULL AUTO_INCREMENT,
+  `tax_rate` int(5) NOT NULL,
+  PRIMARY KEY (`vat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `vat`
+--
+INSERT INTO `vat` VALUES
+('1','12');
+
+--
+-- Table structure for table `vat_exempt`
+--
+DROP TABLE IF EXISTS `vat_exempt`;
+CREATE TABLE `vat_exempt` (
+  `vatExempt_id` int(10) NOT NULL AUTO_INCREMENT,
+  `vat_exampt` varchar(128) NOT NULL,
+  PRIMARY KEY (`vatExempt_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `vat_exempt`
+--
+INSERT INTO `vat_exempt` VALUES
+('1','Yes'),
+('2','No');
+
+--
+-- Table structure for table `vatable`
+--
+DROP TABLE IF EXISTS `vatable`;
+CREATE TABLE `vatable` (
+  `vat_id` int(10) NOT NULL AUTO_INCREMENT,
+  `isVatable` varchar(127) NOT NULL,
+  PRIMARY KEY (`vat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `vatable`
+--
+INSERT INTO `vatable` VALUES
+('1','vat'),
+('2','non-vat');
+
+--
+-- Table structure for table `void_logs`
+--
+DROP TABLE IF EXISTS `void_logs`;
+CREATE TABLE `void_logs` (
+  `log_id` int(11) NOT NULL AUTO_INCREMENT,
+  `transaction_id` varchar(50) NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `approver` int(11) NOT NULL,
+  `reason` text NOT NULL,
+  `void_date` datetime NOT NULL,
+  PRIMARY KEY (`log_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `void_logs`
+--
+INSERT INTO `void_logs` VALUES
+('1','250511-135751','66','54','panis at may ipis pang lumulutang dwadasbd wasd wadsad wasd wasdwa sdsa','2025-05-11 14:15:20'),
+('2','250504-125552','70','70','lasang panis','2025-09-30 23:19:46');
+
+--
+-- Table structure for table `vwcategory`
+--
+DROP TABLE IF EXISTS `vwcategory`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwcategory` AS select `s`.`subcat_id` AS `subcat_id`,`c`.`category_id` AS `category_id`,`c`.`category` AS `category`,`s`.`subName` AS `subName` from (`subcat_tb` `s` join `category` `c` on(`s`.`cat_id` = `c`.`category_id`));
+
+--
+-- Dumping data for table `vwcategory`
+--
+INSERT INTO `vwcategory` VALUES
+('1','1','Cold Drinks','Cold Coffee'),
+('2','1','Cold Drinks','Affogato'),
+('3','1','Cold Drinks','Fruit Tea'),
+('4','2','Hot Drinks','Hot Coffee'),
+('5','2','Hot Drinks','Tea'),
+('6','4','Fastfood Menu','Snacks'),
+('7','6','Food Menu','Rice Meals'),
+('8','3','Desserts','N/A'),
+('9','5','Pasta Menu','N/A');
+
+--
+-- Table structure for table `vwdiscount`
+--
+DROP TABLE IF EXISTS `vwdiscount`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwdiscount` AS select `d`.`discount_id` AS `discount_id`,`d`.`disc_name` AS `disc_name`,`d`.`discount` AS `discount`,`s`.`status` AS `status` from (`discount` `d` join `status` `s` on(`d`.`status` = `s`.`status_id`));
+
+--
+-- Dumping data for table `vwdiscount`
+--
+INSERT INTO `vwdiscount` VALUES
+('2','Senior Citizen','10','Active');
+
+--
+-- Table structure for table `vwemployee`
+--
+DROP TABLE IF EXISTS `vwemployee`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwemployee` AS select `e`.`employee_id` AS `employee_id`,`e`.`image_path` AS `image_path`,concat(`e`.`fname`,' ',`e`.`lname`) AS `name`,`e`.`phone_number` AS `phone_number`,`e`.`user_name` AS `user_name`,`e`.`pass_word` AS `pass_word`,`r`.`role` AS `role`,`e`.`isActive` AS `isActive`,`e`.`isDeleted` AS `isDeleted`,`s`.`status` AS `status` from ((`employee` `e` join `role` `r` on(`e`.`roleID` = `r`.`roleID`)) left join `status` `s` on(`e`.`status` = `s`.`status_id`));
+
+--
+-- Dumping data for table `vwemployee`
+--
+INSERT INTO `vwemployee` VALUES
+('53',NULL,'   Nathaniel Skye','0','','','Admin','0','1','Active'),
+('54','67f6954243472.jpg','Nathaniel Custodio','0','admin','7c4a8d09ca3762af61e59520943dc26494f8941b','Admin','1','0','Active'),
+('70',NULL,'Nathaniel Custodio','0','123','40bd001563085fc35165329ea1ff5c5ecbdbbeef','Admin','1','0','Active'),
+('55','67f6957a9d3e2.jpg','Jodhea Falcontinin','0','','','Cashier','1','0','Active'),
+('56',NULL,'Nathaniel Cadayona','0','','','Cashier','0','1','Active'),
+('57','uploads/employees/67ed493a41023.jpg','Jaydae Jk','0','','','Cashier','0','1','Active'),
+('58','uploads/employees/67ed4a7d2163e.png','Mang Juan','0','','','Cashier','0','1','Active'),
+('59','uploads/employees/67ed74f2ecf80.png','Reyna Porras','0','','','Cashier','0','1','Active'),
+('60','pages/uploads/employees/67ed7a84ec889.png','111 Cadayona','0','','','Cashier','0','1','Active'),
+('61','/systemParaSaThesis/pages/uploads/employees/67ed7bdab1591.png','Nataniel Falcontinin','0','','','Cashier','0','1','Active'),
+('62','/systemParaSaThesis/pages/uploads/employees/67ed7e7d1ce8e.jpeg','Nataniel Cadayona','0','','','Cashier','0','1','Active'),
+('63','/systemParaSaThesis/pages/uploads/employees/67ed83d4a627f.jpg','Reyna Skye','0','','','Cashier','0','1','Active'),
+('64','67ef7cd1cc78a.png','Nathaniel Falcontinin','0','cashier','a5b42198e3fb950b5ab0d0067cbe077a41da1245','Cashier','1','0','Active'),
+('65','67f69e9f2014c.jpg','Emma Myers','0','','','Cashier','1','0','Active'),
+('66','68167a5dd9cb3.jpg','Natalie Damo','0','Natalie123','d033e22ae348aeb5660fc2140aec35850c4da997','Cashier','1','0','Active'),
+('67',NULL,'Nathaniel 123','21312321','admin213','40bd001563085fc35165329ea1ff5c5ecbdbbeef','Cashier','0','1','Active'),
+('68',NULL,'321321321 Dwadwadwa','421312','dwadwa31','40bd001563085fc35165329ea1ff5c5ecbdbbeef','Cashier','0','1','Active'),
+('69',NULL,'Dwadaw 21321','321312','wdwad','40bd001563085fc35165329ea1ff5c5ecbdbbeef','Cashier','0','1','Active'),
+('71',NULL,'312 Dwa','94293223','admin123','40bd001563085fc35165329ea1ff5c5ecbdbbeef','Cashier','0','1',NULL);
+
+--
+-- Table structure for table `vwmembership`
+--
+DROP TABLE IF EXISTS `vwmembership`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwmembership` AS select `m`.`members_id` AS `members_id`,concat(`m`.`fname`,' ',`m`.`lname`) AS `name`,`m`.`email` AS `email`,ifnull(`g`.`gender`,'Unknown') AS `gender`,`m`.`birthdate` AS `birthdate`,`m`.`rfid_code` AS `rfid_code`,`m`.`createdIn` AS `createdIn`,`m`.`validityPeriod` AS `validityPeriod`,`m`.`isActive` AS `isActive`,`m`.`isDeleted` AS `isDeleted` from (`membership` `m` left join `gender` `g` on(`m`.`gender_id` = `g`.`gender_id`));
+
+--
+-- Dumping data for table `vwmembership`
+--
+INSERT INTO `vwmembership` VALUES
+('1','Lady Joy Porras','lj@gmail.com','Female','2025-04-03','0398859347','2025-04-20','2026-04-30','1','0'),
+('2','Nathaniel Custodio','nathaniel@gmail.com','Male','2025-04-16','12312314541331','2025-04-20','2026-04-20','0','1'),
+('3','Jodhea Falcontinin','Jeyde@gmail.com','Female','2025-04-20','1231231454133132','2025-04-25','2025-04-25','1','0'),
+('4','Lj Skye','porras@gmail.com','Female','2025-05-02','0398859347','2025-05-08','2025-05-30','0','1'),
+('5','Nathaniel Custodio','custodio@gmail.com','Male','2025-04-16','0617999507','2025-05-02','2026-05-09','1','0'),
+('6','Dwadwa Dwadwad','dawdwad@gmail.com','Female','2313-03-13','dadadwadwad','2025-05-06','2025-05-07','0','1'),
+('7','Asdeqeq Ggfrfesf','grsfgees@gmai.com','Male','8299-03-07','dwadaw3123','2025-05-02','2025-05-22','0','1'),
+('8','Nathaniel Custodio','custodio.nathaniel.cadayona@gmail.com','Male','2003-08-03','44342323','2025-05-02','2025-05-29','1','0'),
+('9','LadyJoydwadwadwad Dwadwa','nathanieldodong123@gmail.com','Female','2025-05-03','dwadawdwad331312','2025-05-19','2025-05-19','0','1'),
+('10','Nathaniel Custodio','dwadawdaw@gmail.com','Male','2025-05-07','23131','2025-05-29','2025-05-31','0','1'),
+('11','Nathaniel Custodio','dwadadaw123@gmail.com','Male','2025-05-07','d1313123','2025-04-29','2025-05-23','0','1'),
+('12','Nathaniel Custodio','dwadawdaw231@gmail.com','Female','2025-06-04','1231312','2025-05-08','2026-05-08','0','1'),
+('13','Nathaniel Dadawdawq','dwadawdaw@gmai.com','Male','2003-08-03','123131312312','2025-05-08','2026-05-08','0','1'),
+('14','Dwa Dwadawdaw','dwaddwad123@gmail.com','Female','2025-02-25','3123131212','2025-05-08','2026-05-08','0','1'),
+('15','Nathaniel Custodio','dwadawdawd@gmail.com','Female','2025-05-09','2313131231312312','2025-05-08','2026-05-08','0','1'),
+('16','Nathaniel Damodwad','wadawdaw@gmail.com','Female','2025-05-09','32312312','2025-05-08','2026-05-08','0','1'),
+('17','Nathaniel Dwadawdwa','12345@gamil.com','Female','2025-05-23','65341232','2025-05-08','2026-05-08','0','1'),
+('18','Lj Porras','dwadwadwadaw@g.com','Female','2004-07-07','312312312312','2025-05-09','2026-05-09','1','0'),
+('19','Brim Stone','Brimstone@gmail.com','Male','2012-02-15','312321131254543543','2025-09-29','2026-09-29','1','0');
+
+--
+-- Table structure for table `vwpaymentdetails`
+--
+DROP TABLE IF EXISTS `vwpaymentdetails`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwpaymentdetails` AS select `payment_details`.`transaction_id` AS `transaction_id`,group_concat(`payment_details`.`payment_method` separator ', ') AS `payment_method`,sum(`payment_details`.`amount`) AS `total_amount`,group_concat(`payment_details`.`reference_number` separator ', ') AS `reference_numbers`,sum(`payment_details`.`change_amount`) AS `total_change` from `payment_details` group by `payment_details`.`transaction_id` order by `payment_details`.`transaction_id`;
+
+--
+-- Dumping data for table `vwpaymentdetails`
+--
+INSERT INTO `vwpaymentdetails` VALUES
+('162','cash','130.00',NULL,'1.20'),
+('186','membership','234.36','0398859347','0.00'),
+('188','membership','234.36','0398859347','0.00'),
+('189','cash','114.58',NULL,'0.00'),
+('190','membership','114.58','0398859347','0.00'),
+('191','membership','252.00','0398859347','0.00'),
+('192','membership','252.00','0398859347','0.00'),
+('193','cash','252.00',NULL,'0.00'),
+('194','cash','300.00',NULL,'48.00'),
+('195','cash','300.00',NULL,'60.43'),
+('196','membership','240.00','0617999507','0.00'),
+('197','cash','700.00',NULL,'95.20'),
+('198','cash','450.00',NULL,'18.80'),
+('199','cash','200.00',NULL,'16.00'),
+('200','cash','300.00',NULL,'42.40'),
+('201','membership','240.00','0617999507','0.00'),
+('202','membership','375.00','0398859347','0.00'),
+('203','cash','200.00',NULL,'0.00'),
+('204','cash','10.00',NULL,'0.00'),
+('205','membership','250.00','0398859347','0.00'),
+('206','cash','200.00',NULL,'16.00'),
+('207','cash, membership','240.00','0398859347','0.00'),
+('208','cash, membership','220.00','0398859347','0.00'),
+('209','cash, membership','202.00','0398859347','0.00'),
+('210','membership','240.00','0398859347','0.00'),
+('211','cash','202.00',NULL,'0.40'),
+('212','cash, membership','310.00','0398859347','60.43'),
+('213','cash, membership','240.00','0398859347','0.00'),
+('214','cash','300.00',NULL,'42.40'),
+('215','membership','146.00','0398859347','0.00'),
+('216','gcash, membership','240.00','31231231231, 0398859347','0.00'),
+('217','cash, membership','400.00','0398859347','0.00'),
+('218','cash','404.00',NULL,'0.80'),
+('219','cash','300.00',NULL,'42.40'),
+('220','cash','404.00',NULL,'0.80'),
+('221','cash','404.00',NULL,'0.80'),
+('222','cash, membership','235.00','0398859347','0.00'),
+('223','cash, membership','255.19','0398859347','0.00'),
+('224','gcash','274.40','234567890','0.00'),
+('225','cash, membership','256.00','0398859347','0.00'),
+('226','cash','300.00',NULL,'42.40'),
+('227','cash','140.00',NULL,'0.00'),
+('228','cash','300.00',NULL,'25.60'),
+('229','cash, membership','438.00','0398859347','0.00'),
+('230','gcash','244.00','9784231231','0.00'),
+('231','cash','300.00',NULL,'25.60'),
+('232','cash','300.00',NULL,'14.40'),
+('233','cash, membership','375.00','0398859347','0.00'),
+('234','membership','417.00','0398859347','0.00'),
+('235','cash','571.20',NULL,'0.00'),
+('236','cash, membership','375.00','0398859347','0.00'),
+('237','cash','300.00',NULL,'42.40'),
+('238','cash','404.00',NULL,'0.80'),
+('239','cash','300.00',NULL,'25.60'),
+('240','cash','400.00',NULL,'24.80'),
+('241','cash','100.00',NULL,'4.80'),
+('242','cash','130.00',NULL,'1.20'),
+('243','cash','130.00',NULL,'1.20'),
+('244','cash','160.00',NULL,'3.20'),
+('245','cash','135.00',NULL,'0.60'),
+('246','cash','300.00',NULL,'42.40'),
+('247','cash','100.00',NULL,'16.00'),
+('248','membership','249.00','0398859347','0.00'),
+('249','cash','300.00',NULL,'25.60'),
+('250','cash','200.00',NULL,'16.00'),
+('251','cash','130.00',NULL,'1.20'),
+('252','cash','300.00',NULL,'42.40'),
+('253','cash','56.00',NULL,'0.00'),
+('254','cash','130.00',NULL,'1.20'),
+('255','cash','130.00',NULL,'1.20'),
+('256','cash','130.00',NULL,'6.80'),
+('257','cash','130.00',NULL,'1.20'),
+('260','cash','235.00',NULL,'25.18'),
+('261','cash','300.00',NULL,'32.14'),
+('262','cash','230.00',NULL,'24.64'),
+('263','cash','115.00',NULL,'12.32'),
+('264','cash','75.00',NULL,'8.04'),
+('265','cash','150.00',NULL,'16.07'),
+('266','cash','200.00',NULL,'21.43'),
+('267','cash','107.00',NULL,'0.05'),
+('268','cash','107.00',NULL,'0.05'),
+('269','cash','107.00',NULL,'0.05'),
+('270','cash','107.00',NULL,'0.05'),
+('271','cash','107.00',NULL,'0.05'),
+('272','cash','107.00',NULL,'0.05'),
+('273','cash','107.00',NULL,'0.05'),
+('274','cash','329.00',NULL,'0.10'),
+('275','cash','115.00',NULL,'0.00'),
+('276','cash','115.00',NULL,'0.00'),
+('277','membership','107.00','0398859347','0.00'),
+('278','cash','80.00',NULL,'0.32'),
+('279','cash','115.00',NULL,'0.00'),
+('280','cash','345.00',NULL,'0.00'),
+('281','cash','115.00',NULL,'0.00'),
+('282','cash','115.00',NULL,'0.00'),
+('283','cash','195.00',NULL,'0.00'),
+('284','cash','115.00',NULL,'0.00'),
+('285','cash','115.00',NULL,'0.00'),
+('286','cash','80.00',NULL,'0.32'),
+('287','cash','75.00',NULL,'0.00'),
+('289','cash, membership','227.00','0398859347','0.00'),
+('290','membership','110.00','0398859347','0.00'),
+('291','membership','102.30','0398859347','0.00'),
+('297','cash','115.00',NULL,'0.00'),
+('298','cash','115.00',NULL,'0.00'),
+('299','cash','80.00',NULL,'5.00'),
+('300','cash','200.00',NULL,'5.00'),
+('301','cash','340.00',NULL,'0.00'),
+('302','cash','90.00',NULL,'15.00'),
+('303','cash','250.00',NULL,'0.00'),
+('304','cash','1825.00',NULL,'0.00'),
+('305','cash','35.00',NULL,'0.36'),
+('306','cash','50.00',NULL,'0.00'),
+('307','cash','52.00',NULL,'0.04'),
+('308','cash','200.00',NULL,'0.00'),
+('309','cash','200.00',NULL,'0.00'),
+('310','cash','200.00',NULL,'0.00'),
+('311','cash','200.00',NULL,'0.00'),
+('312','cash','200.00',NULL,'0.00'),
+('313','gcash','200.00','2312312312312','0.00'),
+('315','cash','400.00',NULL,'55.00'),
+('316','cash','260.00',NULL,'0.00'),
+('317','cash','500.00',NULL,'50.00'),
+('318','cash','170.00',NULL,'5.00'),
+('319','gcash','305.00','23213125412','0.00'),
+('320','cash','600.00',NULL,'15.00'),
+('321','cash','1100.00',NULL,'5.00'),
+('322','cash','500.00',NULL,'90.00'),
+('323','cash','400.00',NULL,'60.00'),
+('324','cash','230.00',NULL,'0.00'),
+('325','cash','270.00',NULL,'0.00'),
+('326','cash','250.00',NULL,'20.00'),
+('327','cash','360.00',NULL,'0.00'),
+('328','cash','130.00',NULL,'1.20'),
+('329','cash','135.00',NULL,'0.60'),
+('330','cash','252.00',NULL,'0.00'),
+('331','cash','84.00',NULL,'0.00'),
+('332','membership','128.80','0617999507','0.00'),
+('333','membership','252.00','0617999507','0.00'),
+('334','membership','201.60','0398859347','0.00'),
+('335','cash','470.00',NULL,'10.80'),
+('336','cash','600.00',NULL,'0.80'),
+('337','cash','470.00',NULL,'2.80'),
+('338','cash','605.00',NULL,'0.20'),
+('339','cash','1350.00',NULL,'6.00');
+
+--
+-- Table structure for table `vwproduct`
+--
+DROP TABLE IF EXISTS `vwproduct`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwproduct` AS select `p`.`product_id` AS `product_id`,`p`.`image_path` AS `image_path`,`v`.`category` AS `category`,`v`.`subName` AS `subName`,`p`.`prodName` AS `prodName`,`p`.`price` AS `price`,`s`.`size_id` AS `size_id`,`s`.`sizes` AS `size`,`p`.`calculated_cost` AS `cost`,`p`.`stock` AS `stock`,`stat`.`status` AS `status`,`vat`.`isVatable` AS `vatable`,`p`.`isActive` AS `isActive`,`p`.`isDeleted` AS `isDeleted` from ((((`product` `p` join `vwcategory` `v` on(`p`.`category_id` = `v`.`category_id` and `p`.`subcat_id` = `v`.`subcat_id`)) join `sizes` `s` on(`p`.`size_id` = `s`.`size_id`)) join `vatable` `vat` on(`p`.`vatable` = `vat`.`vat_id`)) join `status` `stat` on(`p`.`status` = `stat`.`status_id`));
+
+--
+-- Dumping data for table `vwproduct`
+--
+INSERT INTO `vwproduct` VALUES
+('4','67f6bfc97f306.jpg','Cold Drinks','Cold Coffee','Vanilla','110.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('5','680327000eee5.jpg','Cold Drinks','Cold Coffee','Cappuccino','110.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('6','680325f518c76.jpg','Cold Drinks','Cold Coffee','Caramel','115.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('7','6803262e4e5a0.jpg','Cold Drinks','Cold Coffee','Spanish Latte','115.00','3','Medium','0.00','10','Active','non-vat','1','0'),
+('8','6803265b1bae0.jpg','Cold Drinks','Cold Coffee','Macchiato','120.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('9','680326a419c50.jpg','Cold Drinks','Cold Coffee','Coffee Jelly','120.00','3','Medium','0.00','10','Active','non-vat','1','0'),
+('10',NULL,'Cold Drinks','Affogato','Latte','115.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('11',NULL,'Cold Drinks','Affogato','Cappuccino','115.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('12',NULL,'Cold Drinks','Affogato','Vanilla','125.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('13',NULL,'Cold Drinks','Affogato','Macchiato','135.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('14',NULL,'Cold Drinks','Affogato','Strawberry','135.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('15','67f6c4a072f78.jpg','Hot Drinks','Hot Coffee','Americano','75.00','1','N/A','0.00','10','Active','non-vat','1','0'),
+('16',NULL,'Hot Drinks','Tea','Ginger Tea','50.00','1','N/A','0.00','10','Active','non-vat','1','0'),
+('17','67f6c4c3da183.jpg','Desserts','N/A','Blueberry Cheesecake','195.00','1','N/A','0.00','20','Active','non-vat','1','0'),
+('18','67f6c4e415ae8.jpg','Fastfood Menu','Snacks','Garlic Toast Bread','50.00','1','N/A','0.00','0','Active','non-vat','1','0'),
+('19','67f6c5112bdf4.jpg','Pasta Menu','N/A','Carbonara','85.00','1','N/A','0.00','0','Active','non-vat','1','0'),
+('20','67f6c52e70e4e.jpg','Food Menu','Rice Meals','Student Pastil Meal','75.00','1','N/A','0.00','0','Active','non-vat','1','0'),
+('21',NULL,'Cold Drinks','Fruit Tea','Lemonade','75.00','3','Medium','0.00','0','Active','non-vat','1','0'),
+('23',NULL,'Cold Drinks','Fruit Tea','Lemonade','85.00','4','Large','0.00','0','Active','non-vat','1','0'),
+('24','6803290b9c355.jpg','Cold Drinks','Cold Coffee','Vanilla','120.00','4','Large','0.00','0','Active','non-vat','1','0'),
+('25',NULL,'Cold Drinks','Cold Coffee','Cappuccino','120.00','4','Large','0.00','0','Active','non-vat','1','0'),
+('26',NULL,'Cold Drinks','Cold Coffee','Caramel','125.00','4','Large','0.00','0','Active','non-vat','1','0'),
+('27',NULL,'Cold Drinks','Cold Coffee','Macchiato','130.00','4','Large','0.00','30','Active','non-vat','1','0'),
+('28',NULL,'Cold Drinks','Cold Coffee','Mochaccino','130.00','4','Large','0.00','10','Active','non-vat','1','0'),
+('29',NULL,'Cold Drinks','Cold Coffee','Coffee Jelly','130.00','4','Large','0.00','0','Active','non-vat','1','0'),
+('49','680372d8680ad.jpg','Fastfood Menu','Snacks','Egg sandwich','65.00','1','N/A','0.00','10','Active','non-vat','1','0'),
+('50','6803734d19c7f.jpg','Fastfood Menu','Snacks','Ham Sandwich','75.00','1','N/A','0.00','31','Active','non-vat','1','0'),
+('51','prod_68037573e3108.jpg','Pasta Menu','N/A','Spaghetti w Garlic Toast','85.00','1','N/A','0.00','12','Active','non-vat','1','0'),
+('52','prod_6803760332041.jpg','Pasta Menu','N/A','Spanish Sardines Aglio Olio w Garlic Toast','95.00','1','N/A','0.00','76','Active','non-vat','1','0'),
+('53','680376a8d7397.jpg','Pasta Menu','N/A','Sea Food Aglio Olio','145.00','1','N/A','0.00','20','Active','non-vat','1','0'),
+('59',NULL,'Desserts','N/A','231','32.00','1','N/A','0.00','0','Active','non-vat','0','1');
+
+--
+-- Table structure for table `vwtransaction`
+--
+DROP TABLE IF EXISTS `vwtransaction`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwtransaction` AS select `t`.`transact_id` AS `transact_id`,`t`.`transactionID` AS `transactionID`,`t`.`order` AS `order`,coalesce(`pd`.`payment_methods`,`t`.`paymentMethod`) AS `paymentMethod`,coalesce(`pd`.`reference_numbers`,`t`.`reference`) AS `reference`,`t`.`orderType` AS `orderType`,`t`.`discountType` AS `discountType`,`t`.`discountAmount` AS `discountAmount`,`t`.`total` AS `total`,`pd`.`total_amount` AS `amountReceived`,`pd`.`total_change` AS `change`,`t`.`time` AS `time`,`t`.`date` AS `date`,`t`.`status` AS `status`,`t`.`reason` AS `reason`,coalesce(`t`.`customerName`,concat(`m`.`fname`,' ',`m`.`lname`),'Walk-in Customer') AS `customerName`,concat(`e`.`fname`,' ',`e`.`lname`) AS `employee`,`v`.`apporover` AS `approver`,concat(`m`.`fname`,' ',`m`.`lname`) AS `membersName` from ((((`transactiontb` `t` left join (select `payment_details`.`transaction_id` AS `transaction_id`,group_concat(distinct `payment_details`.`payment_method` order by `payment_details`.`payment_id` ASC separator ', ') AS `payment_methods`,group_concat(distinct `payment_details`.`reference_number` order by `payment_details`.`payment_id` ASC separator ', ') AS `reference_numbers`,sum(`payment_details`.`amount`) AS `total_amount`,sum(`payment_details`.`change_amount`) AS `total_change` from `payment_details` group by `payment_details`.`transaction_id`) `pd` on(`t`.`transact_id` = `pd`.`transaction_id`)) left join `employee` `e` on(`t`.`employee_id` = `e`.`employee_id`)) left join `vwvoidhistory` `v` on(`t`.`transactionID` = `v`.`transaction_id`)) left join `membership` `m` on(`t`.`members_id` = `m`.`members_id`));
+
+--
+-- Dumping data for table `vwtransaction`
+--
+INSERT INTO `vwtransaction` VALUES
+('5',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'06:53:07','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('6',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'13:02:12','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('7',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'13:02:41','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('8',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'13:03:04','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('9',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00',NULL,NULL,'13:04:09','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('10',NULL,'[{\"productId\":\"21\",\"sizeId\":\"3\",\"name\":\"Lemonade\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00',NULL,NULL,'13:07:59','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('11',NULL,'[{\"productId\":\"21\",\"sizeId\":\"3\",\"name\":\"Lemonade\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00',NULL,NULL,'13:08:03','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('12',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'257.60',NULL,NULL,'13:09:31','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('13',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'13:11:01','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('14',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'13:25:59','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('15',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'13:26:01','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('16',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'13:26:01','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('17',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'13:26:01','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('18',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130}]','cash',NULL,'',NULL,NULL,'145.60',NULL,NULL,'13:56:50','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('19',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'14:02:33','2025-04-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('20',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'257.60',NULL,NULL,'23:21:38','2025-04-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('21',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'23:22:38','2025-04-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('22',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'134.40',NULL,NULL,'23:24:03','2025-04-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('23',NULL,'[{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'268.80',NULL,NULL,'23:24:55','2025-04-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('24',NULL,'[{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'263.20',NULL,NULL,'22:10:07','2025-04-06','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('25',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'274.40',NULL,NULL,'22:10:32','2025-04-06','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('26',NULL,'[{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'274.40',NULL,NULL,'22:11:08','2025-04-06','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('27',NULL,'[{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120},{\"productId\":\"8\",\"sizeId\":\"3\",\"name\":\"Macchiato\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":120,\"total\":120}]','cash',NULL,'',NULL,NULL,'268.80',NULL,NULL,'22:11:57','2025-04-06','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('28',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"productId\":\"28\",\"sizeId\":\"4\",\"name\":\"Mochaccino\",\"size\":\"\\n                                        Large\",\"quantity\":1,\"price\":130,\"total\":130},{\"productId\":\"9\",\"sizeId\":\"3\",\"name\":\"Coffee Jelly\",\"size\":\"\\n                                        Medium\",\"quantity\":7,\"price\":120,\"total\":840}]','cash',NULL,'',NULL,NULL,'1590.40',NULL,NULL,'02:58:16','2025-04-10','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('29',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"\\n                                        Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00',NULL,NULL,'02:59:04','2025-04-10','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('30',NULL,'[{\"productId\":\"7\",\"sizeId\":\"3\",\"name\":\"Spanish Latte\",\"size\":\"\\n                                        Medium\",\"quantity\":2,\"price\":115,\"total\":230}]','cash',NULL,'',NULL,NULL,'257.60',NULL,NULL,'03:00:31','2025-04-10','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('31',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00',NULL,NULL,'13:57:52','2025-04-19','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('32',NULL,'[{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"6\",\"sizeId\":\"3\",\"name\":\"Caramel\",\"size\":\"Size: \\n                                                                                        Medium                                                                                    \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'252.00',NULL,NULL,'13:59:08','2025-04-19','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('33',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                          Medium\\n                                          \",\"quantity\":5,\"price\":110,\"total\":550}]','cash',NULL,'',NULL,NULL,'616.00',NULL,NULL,'19:21:45','2025-04-19','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('34',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'19:38:48','2025-04-19','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('35',NULL,'[{\"productId\":\"4\",\"sizeId\":\"3\",\"name\":\"Vanilla\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":12,\"price\":110,\"total\":1320},{\"productId\":\"5\",\"sizeId\":\"3\",\"name\":\"Cappuccino\",\"size\":\"Size: \\n                                                                                    Medium                                                                                \",\"quantity\":12,\"price\":110,\"total\":1320}]','cash',NULL,'',NULL,NULL,'2956.80',NULL,NULL,'19:41:21','2025-04-19','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('36',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'01:44:42','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('37',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'01:50:35','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('38',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'01:51:58','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('39',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:01:40','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('40',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:08:37','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('41',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:09:58','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('42',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:14:19','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('43',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:15:02','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('44',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'02:17:28','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('45',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:18:40','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('46',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:22:12','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('47',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:31:24','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('48',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'02:44:53','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('49',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'02:48:37','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('50',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'03:02:05','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('51',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'03:06:25','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('52',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'03:09:08','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('53',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'03:10:21','2025-04-20','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('54',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":3,\"price\":110,\"total\":330},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":3,\"price\":115,\"total\":345},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":2,\"price\":120,\"total\":240},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":120,\"total\":120},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"10\",\"size_id\":\"3\",\"product_name\":\"Latte\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"11\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"13\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":1,\"price\":135,\"total\":135},{\"product_id\":\"14\",\"size_id\":\"3\",\"product_name\":\"Strawberry\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":8,\"price\":135,\"total\":1080},{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade\",\"size\":\"\\n                                          Medium\\n                                          \",\"quantity\":10,\"price\":75,\"total\":750}]','cash',NULL,'',NULL,NULL,'3869.60',NULL,NULL,'00:23:28','2025-04-21','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('58',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'375.20',NULL,NULL,'12:26:09','2025-04-25','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('59',NULL,'[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00',NULL,NULL,'12:30:21','2025-04-25','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('63',NULL,'[{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":85,\"total\":85},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":1,\"price\":85,\"total\":85},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio\",\"size\":\"\\n                                                                                    N/A                                                                                \",\"quantity\":3,\"price\":145,\"total\":435}]','cash',NULL,'',NULL,NULL,'677.60',NULL,NULL,'13:52:31','2025-04-25','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('64',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'13:53:22','2025-04-25','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('65',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110},{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'246.40',NULL,NULL,'13:54:23','2025-04-25','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('72',NULL,'[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'11:59:33','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('73',NULL,'[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75}]','cash',NULL,'',NULL,NULL,'84.00',NULL,NULL,'12:03:45','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('74',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'12:04:24','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('75',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'12:05:05','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('76',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'12:05:34','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('77',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40',NULL,NULL,'12:06:10','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('78',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'12:07:12','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('79',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40',NULL,NULL,'12:07:35','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('80',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40',NULL,NULL,'12:08:44','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('81',NULL,'[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195}]','cash',NULL,'',NULL,NULL,'218.40',NULL,NULL,'12:09:14','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('82',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'12:10:13','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('83',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'12:10:36','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('84',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'13:41:53','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('85',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"\\n                                                                                    Medium                                                                                \",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'13:43:56','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('86',NULL,'[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'13:46:15','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('87',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'13:50:25','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('88',NULL,'[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,'',NULL,NULL,'123.20',NULL,NULL,'13:50:44','2025-04-27','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('96',NULL,'[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,'0','257.60',NULL,NULL,'02:42:58','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('97','250427-020528','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'02:05:35','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('98','250428-085439','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'08:54:45','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('100','250428-091758','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,'0','128.80',NULL,NULL,'10:03:10','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('101','250428-100132','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Lat..\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,'',NULL,NULL,'128.80',NULL,NULL,'10:01:37','2025-04-28','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('102','250428-012314','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'01:23:35','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('103','250428-012344','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'01:23:54','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('104','250428-012622','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'01:26:31','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('105','250428-012635','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'01:26:46','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('106','250428-012656','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115}]','cash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'01:27:02','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('107','250428-012704','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','cash',NULL,NULL,NULL,'0','252.00',NULL,NULL,'01:27:33','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('109','250428-022638','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":88,\"discounted\":true,\"discount_amount\":22},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,'senior','45','180.00',NULL,NULL,'02:26:56','2025-04-29','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('110','250501-105609','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino..\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','397.60',NULL,NULL,'10:56:20','2025-05-01','0',NULL,'Walk-in Customer',NULL,NULL,'Lady Joy Porras'),
+('111','250501-072801','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano..\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry C..\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwic..\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwic..\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','459.20',NULL,NULL,'07:40:07','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('112','250502-092335','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','gcash',NULL,NULL,NULL,'0','128.80',NULL,NULL,'09:24:57','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('113','250502-100953','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','123.20',NULL,NULL,'10:15:19','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('114','250502-115232','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,NULL,NULL,'0','352.80',NULL,NULL,'12:15:23','2025-05-02','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('162','250503-031836','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','01:31:12','2025-05-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('163','250503-042732','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60',NULL,NULL,'04:27:32','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('164','250503-042952','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60',NULL,NULL,'04:29:52','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('165','250503-043216','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'04:32:16','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('166','250503-044249','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','128.80',NULL,NULL,'04:42:49','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('167','250503-044742','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'04:47:42','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('168','250503-045337','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'04:53:37','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('169','250503-045829','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'04:58:29','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('170','250503-050313','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','','dinein','membership','8.05','119.78',NULL,NULL,'05:03:13','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('171','250504-104347','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60',NULL,NULL,'10:43:47','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('172','250504-104516','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":16,\"price\":195,\"total\":3120,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','3494.40',NULL,NULL,'10:45:16','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('173','250504-104606','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":5,\"price\":195,\"total\":975,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','1092.00',NULL,NULL,'10:46:06','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('174','250504-104652','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":34,\"price\":115,\"total\":3910,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','4379.20',NULL,NULL,'10:46:52','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('175','250504-104736','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":30,\"price\":75,\"total\":2250,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','2520.00',NULL,NULL,'10:47:36','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('176','250504-111730','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','takeout',NULL,'0','257.60',NULL,NULL,'11:17:30','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('177','250504-120218','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','cash','','dinein','senior','46','184.00',NULL,NULL,'12:02:18','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('178','250504-120928','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":5,\"price\":75,\"total\":375,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','548.80',NULL,NULL,'12:09:28','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('179','250504-125552','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'12:55:52','2025-05-04','2','lasang panis','Walk-in Customer','Natalie Damo','Nathaniel Custodio',NULL),
+('180','250504-125656','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'12:56:56','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('181','250504-125807','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','274.40',NULL,NULL,'12:58:07','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('182','250504-133729','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash','','dinein',NULL,'0','257.60',NULL,NULL,'13:37:29','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('183','250504-135045','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":111.6,\"discounted\":true,\"discount_amount\":8.4}]','cash','','dinein','membership','24.15','359.35',NULL,NULL,'13:50:45','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('186','250504-140507','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dinein','membership','15.75','234.36','234.36','0.00','14:05:07','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('187','250504-141348','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130}]','hold',NULL,NULL,NULL,NULL,'403.20',NULL,NULL,'14:14:00','2025-05-04','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('188','250504-142518','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dinein','membership','15.75','234.36','234.36','0.00','14:25:18','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('189','250504-144105','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001}]','cash',NULL,'dinein','membership','7.7','114.58','114.58','0.00','14:41:05','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('190','250504-144142','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001}]','membership','0398859347','dinein','membership','7.7','114.58','114.58','0.00','14:41:42','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('191','250504-145905','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','membership','0398859347','dinein',NULL,'0','252.00','252.00','0.00','14:59:05','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('192','250504-145921','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','membership','0398859347','dinein','membership','0','252.00','252.00','0.00','14:59:21','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('193','250504-150858','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','252.00','252.00','0.00','15:08:58','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('194','250504-151814','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','252.00','300.00','48.00','15:18:14','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('195','250504-152150','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','16.1','239.57','300.00','60.43','15:21:50','2025-05-04','0',NULL,'Nathaniel Custodio','Natalie Damo',NULL,'Nathaniel Custodio'),
+('196','250504-152226','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0617999507','dinein','membership','16.1','239.57','240.00','0.00','15:22:26','2025-05-04','0',NULL,'Nathaniel Custodio','Natalie Damo',NULL,'Nathaniel Custodio'),
+('197','250504-152408','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','604.80','700.00','95.20','15:24:08','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('198','250504-152451','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','431.20','450.00','18.80','15:24:51','2025-05-04','0',NULL,'ikaw bahala','Natalie Damo',NULL,NULL),
+('199','250504-152626','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','cash',NULL,'dinein','senior','46','184.00','200.00','16.00','15:26:26','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('200','250504-153034','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','15:30:34','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('201','250504-153102','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0617999507','dinein','membership','16.1','239.57','240.00','0.00','15:31:02','2025-05-04','0',NULL,'Nathaniel Custodio','Natalie Damo',NULL,'Nathaniel Custodio'),
+('202','250504-154118','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','membership','0398859347','dinein','membership','25.2','374.98','375.00','0.00','15:41:18','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('203','250504-154839','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','200.00','0.00','15:48:39','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('204','250504-155132','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','16.1','239.57','10.00','0.00','15:51:32','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('205','250504-155152','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dinein','membership','16.1','239.57','250.00','0.00','15:51:52','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('206','250504-155221','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','cash',NULL,'dinein','senior','46','184.00','200.00','16.00','15:52:21','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('207','250504-155303','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','16.1','239.57','240.00','0.00','15:53:03','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('208','250504-160116','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','16.1','239.57','220.00','0.00','16:01:16','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('209','250504-162446','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','16.1','239.57','202.00','0.00','16:24:46','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('210','250504-163536','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dinein','membership','16.1','239.57','240.00','0.00','16:35:36','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('211','250504-163606','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','201.60','202.00','0.40','16:36:06','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('212','250504-163707','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','16.1','239.57','310.00','60.43','16:37:07','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('213','250504-163917','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','16.1','239.57','240.00','0.00','16:39:17','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('214','250504-163942','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','16:39:42','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('215','250504-164023','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":60.45,\"discounted\":true,\"discount_amount\":4.550000000000001},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001}]','membership','0398859347','dinein','membership','9.8','145.82','146.00','0.00','16:40:23','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('216','250504-164117','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','gcash, membership','31231231231, 0398859347','dinein','membership','16.1','239.57','240.00','0.00','16:41:17','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('217','250504-165745','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','cash, membership','0398859347','dinein','membership','25.2','374.98','400.00','0.00','16:57:45','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('218','250504-170203','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','403.20','404.00','0.80','17:02:03','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('219','250504-171612','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','17:16:12','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('220','250504-171636','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','403.20','404.00','0.80','17:16:36','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('221','250504-182423','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','403.20','404.00','0.80','18:24:23','2025-05-04','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('222','250504-182507','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":102.3,\"discounted\":true,\"discount_amount\":7.700000000000001},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','15.75','234.36','235.00','0.00','18:25:07','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('223','250504-183148','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','cash, membership','0398859347','dinein','membership','17.15','255.19','255.19','0.00','18:31:48','2025-05-04','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('224','250504-190057','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','gcash','234567890','dinein',NULL,'0','274.40','274.40','0.00','01:30:22','2025-05-05','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('225','250504-190351','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','cash, membership','0398859347','dinein','membership','17.15','255.19','256.00','0.00','19:03:51','2025-05-04','0',NULL,'Lady Joy Porras','Nathaniel Custodio',NULL,'Lady Joy Porras'),
+('226','250504-191216','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','19:12:16','2025-05-04','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('227','250504-191320','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','140.00','140.00','0.00','19:13:20','2025-05-04','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('228','250504-012152','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','274.40','300.00','25.60','01:21:52','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('229','250504-012240','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":60.45,\"discounted\":true,\"discount_amount\":4.550000000000001},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001}]','cash, membership','0398859347','dinein','membership','29.4','437.47','438.00','0.00','01:22:40','2025-05-05','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('230','250504-012323','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":60,\"discounted\":true,\"discount_amount\":15}]','gcash','9784231231','dinein','pwd','61','244.00','244.00','0.00','01:23:23','2025-05-05','0',NULL,'Herras','Natalie Damo',NULL,NULL),
+('231','250504-012353','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','274.40','300.00','25.60','01:23:53','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('232','250504-012834','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','285.60','300.00','14.40','01:28:34','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('233','250504-012951','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001}]','cash, membership','0398859347','dinein','membership','25.2','374.98','375.00','0.00','01:29:51','2025-05-05','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('234','250504-013140','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":69.75,\"discounted\":true,\"discount_amount\":5.250000000000001},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":46.5,\"discounted\":true,\"discount_amount\":3.5000000000000004},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":3,\"price\":75,\"total\":209.25,\"discounted\":true,\"discount_amount\":5.250000000000001}]','membership','0398859347','dinein','membership','28','416.64','417.00','0.00','01:33:43','2025-05-05','0',NULL,'Lady Joy Porras',NULL,NULL,'Lady Joy Porras'),
+('235','250504-013346','[{\"product_id\":\"11\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"12\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":125,\"total\":125,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"13\",\"size_id\":\"3\",\"product_name\":\"Macchiato\",\"size\":\"Medium\",\"quantity\":1,\"price\":135,\"total\":135,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"14\",\"size_id\":\"3\",\"product_name\":\"Strawberry\",\"size\":\"Medium\",\"quantity\":1,\"price\":135,\"total\":135,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','571.20','571.20','0.00','01:36:51','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('236','250504-014048','[{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":120.9,\"discounted\":true,\"discount_amount\":9.100000000000001},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','cash, membership','0398859347','dinein','membership','25.2','374.98','375.00','0.00','01:40:48','2025-05-05','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('237','250504-014137','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','01:57:46','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('238','250504-014340','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','403.20','404.00','0.80','01:57:07','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('239','250504-073027','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','274.40','300.00','25.60','07:30:27','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('240','250504-073347','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','375.20','400.00','24.80','07:33:47','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('241','250504-073804','[{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','95.20','100.00','4.80','07:38:04','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('242','250504-074004','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','07:40:04','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('243','250504-074031','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','07:40:31','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('244','250504-074128','[{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','156.80','160.00','3.20','07:41:28','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('245','250504-074232','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','134.40','135.00','0.60','07:42:32','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('246','250504-074500','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','07:45:00','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('247','250504-074558','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','84.00','100.00','16.00','07:45:58','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('248','250504-074750','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":106.95,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dinein','membership','16.1','239.57','249.00','0.00','07:47:50','2025-05-05','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('249','250504-075108','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','274.40','300.00','25.60','07:51:08','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('250','250504-075146','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":92,\"discounted\":true,\"discount_amount\":23}]','cash',NULL,'dinein','senior','46','184.00','200.00','16.00','07:51:46','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('251','250505-083523','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','08:35:23','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('252','250505-083832','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','257.60','300.00','42.40','08:38:32','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('253','250505-083937','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','56.00','56.00','0.00','08:39:37','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('254','250505-084246','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','08:42:46','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('255','250505-084358','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','08:43:58','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('256','250505-084415','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','123.20','130.00','6.80','08:44:15','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('257','250505-084601','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','128.80','130.00','1.20','08:46:01','2025-05-05','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('258','250507-203356','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110}]','hold',NULL,NULL,NULL,NULL,'123.20',NULL,NULL,'20:34:04','2025-05-07','0',NULL,'Walk-in Customer',NULL,NULL,NULL),
+('260','250509-142854','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":null,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','209.82','235.00','25.18','14:28:54','2025-05-09','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('261','250509-143001','[{\"product_id\":\"membership\",\"size_id\":\"renewal\",\"product_name\":\"Membership Renewal Fee\",\"size\":\"N/A\",\"quantity\":null,\"price\":300,\"total\":300,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','267.86','300.00','32.14','14:30:01','2025-05-09','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('262','250509-144006','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','205.36','230.00','24.64','14:40:06','2025-05-09','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('263','250509-144031','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','102.68','115.00','12.32','14:40:31','2025-05-09','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('264','250509-144051','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":null,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','66.96','75.00','8.04','14:40:51','2025-05-09','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('265','250510-144032','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"quantity\":null,\"price\":150,\"total\":150,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','133.93','150.00','16.07','14:40:32','2025-05-10','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('266','250510-151342','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"quantity\":null,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dinein',NULL,'0','178.57','200.00','21.43','15:13:42','2025-05-10','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('267','250510-034321','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:43:21','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('268','250510-035028','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:50:28','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('269','250510-035121','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:51:21','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('270','250510-035239','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:52:39','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('271','250510-035501','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:55:01','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('272','250510-035606','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dinein','membership','8.05','0.00','107.00','0.05','03:56:06','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('273','250510-040405','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dine-in','membership','8.05','0.00','107.00','0.05','04:04:05','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('274','250511-122754','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":230,\"discounted\":true,\"discount_amount\":8.05}]','cash',NULL,'dine-in','membership','16.1','0.00','329.00','0.10','12:27:54','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('275','250511-123121','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','12:31:21','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('276','250511-123525','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','12:35:25','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('277','250511-123631','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":8.05}]','membership','0398859347','dine-in','membership','8.05','0.00','107.00','0.00','12:36:31','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('278','250511-123726','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23}]','cash',NULL,'dine-in','pwd','23','0.00','80.00','0.32','12:37:26','2025-05-11','0',NULL,'dwadawadsd','Natalie Damo',NULL,NULL),
+('279','250511-132702','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','13:27:02','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('280','250511-132712','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":3,\"price\":115,\"total\":345,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','345.00','0.00','13:27:12','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('281','250511-133845','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','13:38:45','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('282','250511-134015','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','13:40:15','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('283','250511-134104','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','195.00','0.00','13:41:04','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('284','250511-134248','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','0.00','115.00','0.00','13:42:48','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('285','250511-135558','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','115.00','115.00','0.00','13:55:58','2025-05-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('286','250511-135636','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23}]','cash',NULL,'dine-in','pwd','23','79.68','80.00','0.32','13:56:36','2025-05-11','0',NULL,'dwadaw','Natalie Damo',NULL,NULL),
+('287','250511-135751','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','75.00','75.00','0.00','13:57:51','2025-05-11','2','panis at may ipis pang lumulutang','Walk-in Customer','Natalie Damo','Nathaniel Custodio',NULL),
+('289','250511-145503','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":true,\"discount_amount\":8.4}]','cash, membership','0398859347','dine-in','membership','8.4','226.60','227.00','0.00','14:55:03','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('290','250511-182126','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0}]','membership','0398859347','dine-in','membership','0','110.00','110.00','0.00','18:21:26','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('291','250511-184542','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":true,\"discount_amount\":7.700000000000001}]','membership','0398859347','dine-in','membership','7.7','102.30','102.30','0.00','18:45:42','2025-05-11','0',NULL,'Lady Joy Porras','Natalie Damo',NULL,'Lady Joy Porras'),
+('296','250512-211715','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":null,\"price\":115,\"total\":115}]','hold',NULL,NULL,NULL,NULL,'128.80',NULL,NULL,'21:17:22','2025-05-12','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('297','250512-003310','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','115.00','115.00','0.00','00:33:10','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('298','250512-021925','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','115.00','115.00','0.00','02:19:25','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('299','250512-022025','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','75.00','80.00','5.00','02:20:25','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('300','250512-022034','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"category\":\"Desserts\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','195.00','200.00','5.00','02:20:34','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('301','250512-022050','[{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":4,\"price\":85,\"total\":340,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','340.00','340.00','0.00','02:20:50','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('302','250512-022112','[{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"category\":\"Food Menu\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','75.00','90.00','15.00','02:21:12','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('303','250512-025713','[{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino\",\"size\":\"Large\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','250.00','250.00','0.00','02:57:13','2025-05-13','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('304','250513-094444','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":7,\"price\":50,\"total\":350,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake\",\"size\":\"N/A\",\"category\":\"Desserts\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":2,\"price\":65,\"total\":130,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich\",\"size\":\"N/A\",\"category\":\"Fastfood Menu\",\"quantity\":2,\"price\":75,\"total\":150,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":85,\"total\":170,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":95,\"total\":190,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio\",\"size\":\"N/A\",\"category\":\"Pasta Menu\",\"quantity\":2,\"price\":145,\"total\":290,\"discounted\":false,\"discount_amount\":0},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal\",\"size\":\"N/A\",\"category\":\"Food Menu\",\"quantity\":4,\"price\":75,\"total\":300,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','1825.00','1825.00','0.00','09:44:44','2025-05-13','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('305','250516-020934','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":true,\"discount_amount\":10}]','cash',NULL,'dine-in','pwd','10','34.64','35.00','0.36','02:09:34','2025-05-17','0',NULL,'dawd','Nathaniel Custodio',NULL,NULL),
+('306','250516-022814','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','50.00','50.00','0.00','02:28:14','2025-05-17','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('307','250516-022900','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano\",\"size\":\"N/A\",\"category\":\"Hot Drinks\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":true,\"discount_amount\":15}]','cash',NULL,'dine-in','pwd','15','51.96','52.00','0.04','02:29:00','2025-05-17','0',NULL,'dwada','Nathaniel Custodio',NULL,NULL),
+('308','250516-031114','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"undefined\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','200.00','200.00','0.00','03:11:14','2025-05-17','0',NULL,'Nathaniel Custodio','Natalie Damo',NULL,'Nathaniel Custodio'),
+('309','250520-100835','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','200.00','200.00','0.00','10:08:35','2025-05-20','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('310','250520-102548','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0}]','cash',NULL,'dine-in',NULL,'0','200.00','200.00','0.00','10:25:48','2025-05-20','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('311','250520-103022','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false}]','cash',NULL,'dine-in',NULL,'0','200.00','200.00','0.00','10:30:22','2025-05-20','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('312','250520-111709','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','200.00','200.00','0.00','11:17:09','2025-05-20','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('313','250520-111910','[{\"product_id\":\"membership\",\"size_id\":\"load\",\"product_name\":\"Membership Load\",\"size\":\"N/A\",\"category\":\"Membership\",\"quantity\":1,\"price\":200,\"total\":200,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','gcash','2312312312312','dine-in',NULL,'0','200.00','200.00','0.00','11:19:10','2025-05-20','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('315','250825-223353','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":3,\"price\":115,\"total\":345,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','345.00','400.00','55.00','22:33:53','2025-08-25','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('316','250910-010836','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":145,\"total\":145,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','260.00','260.00','0.00','01:08:36','2025-09-11','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('317','250911-001015','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":3,\"price\":50,\"total\":150,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','450.00','500.00','50.00','00:10:15','2025-09-12','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('318','250914-154835','[{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','165.00','170.00','5.00','15:48:35','2025-09-14','0',NULL,'Walk-in Customer','Natalie Damo',NULL,NULL),
+('319','250927-035326','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"24\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','gcash','23213125412','dine-in',NULL,'0','305.00','305.00','0.00','03:53:26','2025-09-28','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('320','250927-035440','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','585.00','600.00','15.00','03:54:40','2025-09-28','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('321','250927-035557','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":5,\"price\":65,\"total\":325,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":5,\"price\":115,\"total\":575,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','1095.00','1100.00','5.00','03:55:57','2025-09-28','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('322','250927-040307','[{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"53\",\"size_id\":\"1\",\"product_name\":\"Sea Food Aglio Olio (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":145,\"total\":145,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','410.00','500.00','90.00','04:03:07','2025-09-28','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('323','250927-040412','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"category\":\"Cold Drinks\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','340.00','400.00','60.00','04:04:12','2025-09-28','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('324','250928-005153','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','230.00','230.00','0.00','00:51:54','2025-09-29','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('325','250928-010418','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','270.00','270.00','0.00','01:04:19','2025-09-29','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('326','250928-010456','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','230.00','250.00','20.00','01:04:56','2025-09-29','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('327','250928-013803','[{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','360.00','360.00','0.00','01:38:03','2025-09-29','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('328','251001-182353','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','128.80','130.00','1.20','18:23:53','2025-10-01','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('329','251003-183555','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','134.40','135.00','0.60','18:35:55','2025-10-03','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('330','251003-040818','[{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','252.00','252.00','0.00','04:08:18','2025-10-04','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('331','251003-041128','[{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','84.00','84.00','0.00','04:11:28','2025-10-04','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('332','251005-190501','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','membership','0617999507','dine-in','membership','0','128.80','128.80','0.00','19:05:01','2025-10-05','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('333','251005-190550','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','membership','0617999507','dine-in','membership','0','252.00','252.00','0.00','19:05:50','2025-10-05','0',NULL,'Nathaniel Custodio','Nathaniel Custodio',NULL,'Nathaniel Custodio'),
+('334','251005-191800','[{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"49\",\"size_id\":\"1\",\"product_name\":\"Egg sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":65,\"total\":65,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','membership','0398859347','dine-in','membership','0','201.60','201.60','0.00','19:18:00','2025-10-05','0',NULL,'Lady Joy Porras','Nathaniel Custodio',NULL,'Lady Joy Porras'),
+('335','251005-234928','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','459.20','470.00','10.80','23:49:29','2025-10-05','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('336','251005-235017','[{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":95,\"total\":95,\"discounted\":false,\"discount_amount\":0,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','599.20','600.00','0.80','23:50:18','2025-10-05','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('337','251005-033529','[{\"product_id\":\"7\",\"size_id\":\"3\",\"product_name\":\"Spanish Latte (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"6\",\"size_id\":\"3\",\"product_name\":\"Caramel (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":115,\"total\":115,\"discounted\":true,\"discount_amount\":23,\"vat_exempt\":true,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in','pwd','23','467.20','470.00','2.80','03:35:29','2025-10-06','0',NULL,'12312','Nathaniel Custodio',NULL,NULL),
+('338','251008-213830','[{\"product_id\":\"4\",\"size_id\":\"3\",\"product_name\":\"Vanilla (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"5\",\"size_id\":\"3\",\"product_name\":\"Cappuccino (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":110,\"total\":110,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"15\",\"size_id\":\"1\",\"product_name\":\"Americano (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"16\",\"size_id\":\"1\",\"product_name\":\"Ginger Tea (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','604.80','605.00','0.20','21:38:30','2025-10-08','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL),
+('339','251008-214147','[{\"product_id\":\"9\",\"size_id\":\"3\",\"product_name\":\"Coffee Jelly (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"8\",\"size_id\":\"3\",\"product_name\":\"Macchiato (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":120,\"total\":120,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"28\",\"size_id\":\"4\",\"product_name\":\"Mochaccino (20%)\",\"size\":\"Large\",\"quantity\":1,\"price\":130,\"total\":130,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"21\",\"size_id\":\"3\",\"product_name\":\"Lemonade (20%)\",\"size\":\"Medium\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"19\",\"size_id\":\"1\",\"product_name\":\"Carbonara (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"51\",\"size_id\":\"1\",\"product_name\":\"Spaghetti w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":85,\"total\":85,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"52\",\"size_id\":\"1\",\"product_name\":\"Spanish Sardines Aglio Olio w Garlic Toast (20%)\",\"size\":\"N/A\",\"quantity\":2,\"price\":95,\"total\":190,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"20\",\"size_id\":\"1\",\"product_name\":\"Student Pastil Meal (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"18\",\"size_id\":\"1\",\"product_name\":\"Garlic Toast Bread (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":50,\"total\":50,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"50\",\"size_id\":\"1\",\"product_name\":\"Ham Sandwich (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":75,\"total\":75,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null},{\"product_id\":\"17\",\"size_id\":\"1\",\"product_name\":\"Blueberry Cheesecake (20%)\",\"size\":\"N/A\",\"quantity\":1,\"price\":195,\"total\":195,\"discounted\":false,\"discount_amount\":0,\"vat_exempt\":false,\"is_membership_load\":false,\"member_id\":null}]','cash',NULL,'dine-in',NULL,'0','1344.00','1350.00','6.00','21:41:47','2025-10-08','0',NULL,'Walk-in Customer','Nathaniel Custodio',NULL,NULL);
+
+--
+-- Table structure for table `vwvoidhistory`
+--
+DROP TABLE IF EXISTS `vwvoidhistory`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vwvoidhistory` AS select `v`.`log_id` AS `log_id`,`v`.`transaction_id` AS `transaction_id`,concat(`a`.`fname`,' ',`a`.`lname`) AS `employee_id`,concat(`e`.`fname`,' ',`e`.`lname`) AS `apporover`,`v`.`reason` AS `reason`,`v`.`void_date` AS `void_date` from ((`void_logs` `v` join `employee` `a` on(`v`.`employee_id` = `a`.`employee_id`)) join `employee` `e` on(`v`.`approver` = `e`.`employee_id`));
+
+--
+-- Dumping data for table `vwvoidhistory`
+--
+INSERT INTO `vwvoidhistory` VALUES
+('1','250511-135751','Natalie Damo','Nathaniel Custodio','panis at may ipis pang lumulutang dwadasbd wasd wadsad wasd wasdwa sdsa','2025-05-11 14:15:20'),
+('2','250504-125552','Nathaniel Custodio','Nathaniel Custodio','lasang panis','2025-09-30 23:19:46');
+
+SET FOREIGN_KEY_CHECKS=1;

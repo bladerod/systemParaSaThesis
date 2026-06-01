@@ -1,0 +1,174 @@
+[10-Oct-2025 22:36:57 Europe/Berlin] PHP Warning:  Undefined array key "discountType" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 104
+[10-Oct-2025 22:36:57 Europe/Berlin] PHP Warning:  Undefined array key "discountType" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 104
+[10-Oct-2025 22:44:23 Europe/Berlin] PHP Warning:  copy(\\MyPC\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[14-Oct-2025 08:40:10 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[14-Oct-2025 08:40:59 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 06:49:23 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 06:53:41 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 07:10:49 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 21:01:51 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 21:02:31 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 21:23:19 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 22:02:12 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 22:14:43 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 22:18:30 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 22:35:13 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 22:47:19 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[15-Oct-2025 23:28:34 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 11:35:23 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 11:36:28 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 11:37:36 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 11:38:05 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 16:58:48 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 17:01:51 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 17:13:23 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 17:17:23 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 17:41:20 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[16-Oct-2025 17:42:25 Europe/Berlin] PHP Warning:  copy(\\DESKTOP-7IMBUDP\POS-58-Series): Failed to open stream: No such file or directory in C:\xampp\htdocs\systemParaSaThesis\pages\php\vendor\mike42\escpos-php\src\Mike42\Escpos\PrintConnectors\WindowsPrintConnector.php on line 372
+Error closing printer: Failed to copy file to printer
+[05-Nov-2025 13:36:15 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 212
+[05-Nov-2025 13:36:15 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 212
+[05-Nov-2025 13:37:45 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 193
+[05-Nov-2025 13:37:45 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 193
+[05-Nov-2025 13:37:45 Europe/Berlin] PHP Warning:  Undefined variable $discountTypeText in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 212
+[05-Nov-2025 13:37:45 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:37:45 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:38:27 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 193
+[05-Nov-2025 13:38:27 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 193
+[05-Nov-2025 13:38:27 Europe/Berlin] PHP Warning:  Undefined variable $discountTypeText in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 212
+[05-Nov-2025 13:38:27 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:38:27 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:43:44 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 194
+[05-Nov-2025 13:43:44 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 194
+[05-Nov-2025 13:43:44 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:43:44 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 213
+[05-Nov-2025 13:47:02 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 191
+[05-Nov-2025 13:47:02 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 191
+[05-Nov-2025 13:47:02 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 207
+[05-Nov-2025 13:47:02 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 207
+[05-Nov-2025 13:48:36 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:48:36 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:48:36 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:48:36 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:50:01 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:50:01 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:50:01 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:50:01 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:51:01 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:51:01 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:51:01 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:51:01 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:51:56 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:51:56 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 13:51:56 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 13:51:56 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:14:40 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:14:40 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:14:40 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:14:40 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:17:07 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:17:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:17:07 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:17:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:19:40 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:19:40 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:19:40 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:19:40 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:25:07 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:25:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:25:07 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:25:07 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 218
+[05-Nov-2025 14:39:14 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 14:39:14 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 14:39:14 Europe/Berlin] PHP Warning:  Undefined array key "vat" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 219
+[05-Nov-2025 14:39:14 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 219
+[05-Nov-2025 14:46:22 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:46:22 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:47:46 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:47:46 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:54:56 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:54:56 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:55:32 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:55:32 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:57:23 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 14:57:23 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 202
+[05-Nov-2025 15:00:06 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 15:00:06 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 15:09:19 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 15:09:19 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:03:03 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:03:03 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:03:25 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:03:25 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:15:29 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:15:29 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:19:14 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:19:14 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:20:15 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:20:15 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:22:27 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:22:27 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:28:20 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:28:20 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:29:05 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:29:05 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:31:03 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:31:03 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:32:22 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:32:22 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 203
+[05-Nov-2025 17:40:28 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 17:40:28 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 17:57:27 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 17:57:27 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:05:34 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:05:34 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:14:16 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:14:16 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:17:49 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:17:49 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:21:47 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:21:47 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:43:55 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 18:43:55 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:00:06 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:00:06 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:09:08 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:09:08 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:12:29 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:12:29 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:27:59 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:27:59 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:28:37 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:28:37 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:28:48 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 19:28:48 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:11:32 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:11:32 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:16:49 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:16:49 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:25:33 Europe/Berlin] PHP Warning:  Undefined array key "nonVatableTotal" in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204
+[05-Nov-2025 20:25:33 Europe/Berlin] PHP Deprecated:  number_format(): Passing null to parameter #1 ($num) of type float is deprecated in C:\xampp\htdocs\systemParaSaThesis\pages\php\printReceipt.php on line 204

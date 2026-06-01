@@ -1,0 +1,6 @@
+{
+    "require": {
+        "mike42/escpos-php": "^2.2",
+        "php-ai/php-ml": "^0.10.0"
+    }
+}
